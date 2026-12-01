@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>João Aquino</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="João Aquino, desenvolvedor full-stack. Soma, Pellum e Studio Dinha Aquino.">
+<meta name="theme-color" content="#2b2bff">
+<meta property="og:title" content="João Aquino · Desenvolvedor full-stack">
+<meta property="og:description" content="Soma, Pellum e Studio Dinha Aquino: produtos em produção, do banco de dados ao design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><span>ABRIR</span></div>
+
+<!-- 1. Carregamento -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-top mono"><span>João Aquino · Portfólio</span><span>São Paulo · 2026</span></div>
+  <div>
+    <div class="count"><span id="count">000</span><small>%</small></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="mono loader-cap">Compilando o portfólio</div>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="#top" class="mark" aria-label="Início">JA<sup>®</sup></a>
+  <ul class="mono">
+    <li><a href="#trabalho">Trabalho</a></li>
+    <li><a href="#placar">Números</a></li>
+    <li><a href="#arquitetura">Stack</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <span class="mono clock" id="clock">SÃO PAULO --:--</span>
+</nav>
+
+<main>
+<!-- 2. Herói -->
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-in wrap">
+    <div class="hero-top mono"><span>Desenvolvedor full-stack</span><span>Brasil · 2026</span></div>
+    <h1 class="name" aria-label="João Aquino">
+      <span class="line split">João</span>
+      <span class="line split">Aquino</span>
+    </h1>
+    <div class="hero-meta">
+      <p>Eu transformo <em>problemas reais</em> em produtos que as pessoas usam todo dia. Obcecado por detalhe, do banco de dados ao último pixel.</p>
+      <div class="scroll-cue mono"><i></i>Role para explorar</div>
+    </div>
+  </div>
+</header>
+
+<!-- 3. Manifesto -->
+<section class="manifesto wrap" aria-labelledby="man-l">
+  <div class="mono label" id="man-l">(Manifesto)</div>
+  <p id="manifesto">Eu crio sistemas para problemas do dia a dia: <span class="hl">organizar as contas</span>, <span class="hl">encher a agenda</span> e <span class="hl">receber no Pix</span> sem dor de cabeça. Faço tudo, do banco de dados ao design.</p>
+</section>
+
+<!-- 4. Zoom -->
+<section class="zoom" id="zoom" aria-label="Trabalho">
+  <div class="zoom-bg" id="zoomBg"></div>
+  <h2 id="zoomText">TRABALH<span class="o" id="zoomO">O</span></h2>
+  <div class="mono zoom-cap">Role para entrar</div>
+  <p class="zoom-end" id="zoomEnd">Três produtos.<br><span>Em produção, usados de verdade.</span></p>
+</section>
+
+<!-- 5. Projetos -->
+<section class="work" id="trabalho" aria-label="Projetos">
+  <div class="track" id="track">
+
+    <article class="panel soma wrap">
+      <div class="p-copy">
+        <div class="mono p-num"><span class="idx">01 / 03</span> Finanças pessoais</div>
+        <h3 class="p-title">Soma</h3>
+        <p class="p-lead">Suas contas, mês a mês. Nasceu como planilha no <code>localStorage</code> e virou um app com login, sincronização e IA que lê sua fatura.</p>
+        <ul class="p-list">
+          <li>Lançamento por texto, foto ou câmera com Gemini multimodal e saída estruturada</li>
+          <li>Leitor de fatura de cartão: extrai parcelas de print, PDF ou texto</li>
+          <li>Sincronização entre dispositivos com controle de concorrência otimista</li>
+        </ul>
+        <div class="chips"><span>React 18</span><span>Tailwind</span><span>Supabase</span><span>Edge Functions</span><span>Gemini API</span></div>
+        <div class="p-stats" data-repo="joaoaquino-dev/soma"><div><b data-n="47">47</b><small>commits</small></div><div><b class="date">30/11/2026</b><small>último commit</small></div></div>
+        <div class="btns"><a class="btn mag" data-cur="ABRIR" href="https://joaoaquino-dev.github.io/soma/" target="_blank" rel="noopener">Abrir o app ↗</a><a class="btn ghost mag" data-cur="CÓDIGO" href="https://github.com/joaoaquino-dev/soma" target="_blank" rel="noopener">Código</a></div>
+      </div>
+      <div class="visual">
+        <div class="glow"></div>
+        <div class="shot par" data-s="-40" style="width:64%;left:0;top:6%"><img src="assets/resumo-mensal.png" alt="Resumo mensal do Soma com rendas, despesas e saldo previsto"></div>
+        <div class="shot par" data-s="60" style="width:54%;right:0;top:30%"><img src="assets/lancamento-ia.png" alt="Lançamento rápido com IA reconhecendo o cartão Nubank"></div>
+        <div class="shot par" data-s="20" style="width:48%;left:12%;bottom:2%"><img src="assets/diagnostico-ia.png" alt="Diagnóstico mensal gerado pela Gemini API"></div>
+      </div>
+    </article>
+
+    <article class="panel pellum wrap">
+      <div class="p-copy">
+        <div class="mono p-num"><span class="idx">02 / 03</span> SaaS para clínicas</div>
+        <h3 class="p-title">Pellum</h3>
+        <p class="p-lead">Gestão para quem cuida. Agenda, precificação por insumo, estoque com lote e validade, repasses e prontuário, numa plataforma multi-clínica.</p>
+        <ul class="p-list">
+          <li>Multi-tenant com Row Level Security e RPCs transacionais no PostgreSQL</li>
+          <li>Preço calculado a partir do custo real de cada insumo usado</li>
+          <li>Mobile-first, evoluído com feedback de profissionais de estética</li>
+        </ul>
+        <div class="chips"><span>JavaScript</span><span>esbuild</span><span>PostgreSQL · RLS</span><span>Supabase Auth</span><span>Netlify</span></div>
+        <div class="p-stats" data-repo="joaoaquino-dev/pellum"><div><b data-n="107">107</b><small>commits</small></div><div><b class="date">30/11/2026</b><small>último commit</small></div></div>
+        <div class="btns"><a class="btn mag" data-cur="ABRIR" href="https://usepellum.netlify.app/conheca/" target="_blank" rel="noopener">Conhecer ↗</a><a class="btn ghost mag" data-cur="CÓDIGO" href="https://github.com/joaoaquino-dev/pellum" target="_blank" rel="noopener">Código</a></div>
+      </div>
+      <div class="visual">
+        <div class="glow"></div>
+        <div class="pl par" data-s="30">
+          <div class="pl-h"><b>pellum</b><small class="mono">Agenda · terça</small></div>
+          <div class="slot"><time>09:00</time><span>Limpeza de pele · Marina</span><span class="tag">confirmado</span></div>
+          <div class="slot"><time>10:30</time><span>Peeling químico · Ana</span><span class="tag">sinal pago</span></div>
+          <div class="slot"><time>13:00</time><span>Microagulhamento · Bia</span><span class="tag">insumos ok</span></div>
+          <div class="slot"><time>15:30</time><span>Drenagem · Carla</span><span class="tag">novo</span></div>
+          <div class="pl-f"><div><small>Custo insumos</small><b>R$ 84</b></div><div><small>Margem</small><b>62%</b></div><div><small>Vence em</small><b>12 d</b></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel studio wrap">
+      <div class="p-copy">
+        <div class="mono p-num"><span class="idx">03 / 03</span> Agendamento + Pix</div>
+        <h3 class="p-title">Studio<br>Dinha</h3>
+        <p class="p-lead">Agendamento online para o Studio Dinha Aquino. A cliente escolhe os serviços, vê horários livres em tempo real e paga o sinal com Pix gerado na hora.</p>
+        <ul class="p-list">
+          <li>Pix Copia e Cola (EMV / BR Code) com CRC16-CCITT implementado do zero</li>
+          <li>Reserva via RPC <code>SECURITY DEFINER</code> que valida expediente no fuso de São Paulo</li>
+          <li>Painel com lembretes do dia seguinte em um clique no WhatsApp</li>
+        </ul>
+        <div class="chips"><span>React 19</span><span>TypeScript</span><span>Tailwind v4</span><span>Supabase</span><span>Vercel</span></div>
+        <div class="p-stats" data-repo="joaoaquino-dev/studio-dinha-aquino"><div><b data-n="16">16</b><small>commits</small></div><div><b class="date">01/12/2026</b><small>último commit</small></div></div>
+        <div class="btns"><a class="btn mag" data-cur="ABRIR" href="https://studio-dinha-aquino.vercel.app" target="_blank" rel="noopener">Agendar ↗</a><a class="btn ghost mag" data-cur="CÓDIGO" href="https://github.com/joaoaquino-dev/studio-dinha-aquino" target="_blank" rel="noopener">Código</a></div>
+      </div>
+      <div class="visual">
+        <div class="glow"></div>
+        <div class="phone par" data-s="-30">
+          <div class="scr"><img src="assets/studio-inicio.jpg" alt="Tela inicial do Studio Dinha Aquino com a próxima vaga e o botão Reservar meu horário"></div>
+        </div>
+        <div class="phone phone-2 par" data-s="50">
+          <div class="scr"><img src="assets/studio-servicos.jpg" alt="Carta de serviços do Studio Dinha Aquino com preço, duração e valor do sinal"></div>
+        </div>
+        <div class="badge par" data-s="70"><small class="mono">Sinal no Pix · 30%</small><b>R$ 12,00</b></div>
+      </div>
+    </article>
+
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</section>
+
+<!-- 6. Números -->
+<section class="score wrap" id="placar" aria-labelledby="score-t">
+  <div class="mono label">(Em números)</div>
+  <h2 class="sec-title" id="score-t">O que já está no ar.</h2>
+  <div class="board">
+    <div class="cell"><b data-n="170" id="totalCommits">170</b><span>commits nos três produtos</span></div>
+    <div class="cell"><b data-n="3">3</b><span>produtos em produção</span></div>
+    <div class="cell"><b data-n="6">6</b><span>meses de parcelas previstas no Soma</span></div>
+    <div class="cell"><b data-n="0">0</b><span>linhas de agendamento visíveis para anônimos</span></div>
+  </div>
+</section>
+
+<!-- 7. Arquitetura -->
+<section class="arch wrap" id="arquitetura" aria-labelledby="arch-t">
+  <div>
+    <div class="mono label">(Stack · do dado à tela)</div>
+    <h2 class="sec-title" id="arch-t">Uma camada de cada vez.</h2>
+    <p class="arch-note" id="archNote" aria-live="polite">Passe o mouse ou toque numa tecnologia para ver onde ela trabalha nos meus projetos.</p>
+  </div>
+  <div class="layers">
+    <div class="layer"><h3>Interface</h3><div class="chips">
+      <button type="button" class="chip" data-role="Toda interface que você viu aqui, do Soma ao Studio Dinha.">React</button>
+      <button type="button" class="chip" data-role="Tipos que pegam erros antes do usuário, usados no Studio Dinha.">TypeScript</button>
+      <button type="button" class="chip" data-role="Design consistente e rápido, do celular ao desktop.">Tailwind</button>
+    </div></div>
+    <div class="layer ai"><h3>IA</h3><div class="chips">
+      <button type="button" class="chip" data-role="Gemini multimodal com saída estruturada: foto de cupom vira lançamento, fatura vira parcelas.">Gemini API</button>
+    </div></div>
+    <div class="layer"><h3>Servidor</h3><div class="chips">
+      <button type="button" class="chip" data-role="Funções na borda que chamam a IA sem expor chaves no navegador.">Edge Functions</button>
+      <button type="button" class="chip" data-role="RPCs SECURITY DEFINER que validam reservas e regras de negócio no servidor.">RPCs</button>
+      <button type="button" class="chip" data-role="Login por e-mail e sessões sincronizadas entre dispositivos.">Supabase Auth</button>
+    </div></div>
+    <div class="layer"><h3>Dados</h3><div class="chips">
+      <button type="button" class="chip on" data-role="A base de tudo: transações, constraints e concorrência otimista.">PostgreSQL</button>
+      <button type="button" class="chip" data-role="Row Level Security: cada clínica do Pellum só enxerga os próprios dados.">RLS</button>
+    </div></div>
+    <div class="layer"><h3>Entrega</h3><div class="chips">
+      <button type="button" class="chip" data-role="Build instantâneo para iterar rápido.">Vite</button>
+      <button type="button" class="chip" data-role="Deploy contínuo: Vercel, Netlify e GitHub Pages.">Deploy</button>
+    </div></div>
+  </div>
+</section>
+
+<!-- 8. Faixas -->
+<section class="stack" aria-label="Tecnologias">
+  <div class="mq"><div class="mq-in"><span>React</span><span>TypeScript</span><span class="dot">✦</span><span>PostgreSQL</span><span>Supabase</span><span class="dot">✦</span><span>Tailwind</span><span>Vite</span><span class="dot">✦</span></div></div>
+  <div class="mq"><div class="mq-in"><span>Gemini API</span><span>Edge Functions</span><span class="dot">✦</span><span>Row Level Security</span><span>Vercel</span><span class="dot">✦</span><span>Netlify</span><span>Node</span><span class="dot">✦</span></div></div>
+</section>
+
+<!-- 9. Como eu trabalho -->
+<section class="craft wrap" aria-labelledby="craft-t">
+  <div class="mono label">(Como eu trabalho)</div>
+  <h2 class="sec-title" id="craft-t">Detalhes que ninguém vê, mas todo mundo sente.</h2>
+  <div class="principles">
+    <div class="principle"><h3>Segurança no banco</h3><p>Regras de acesso vivem no PostgreSQL com RLS e funções transacionais. O front pode errar; o dado não vaza.</p></div>
+    <div class="principle"><h3>Nada se perde</h3><p>Salvamento automático, aviso antes de fechar e concorrência otimista. Editou no celular e no notebook ao mesmo tempo? O app percebe.</p></div>
+    <div class="principle"><h3>IA com propósito</h3><p>Modelos multimodais com saída estruturada para tirar digitação do caminho: foto do cupom vira lançamento, fatura vira parcelas.</p></div>
+    <div class="principle"><h3>Celular primeiro</h3><p>Quem usa meus produtos está entre um atendimento e outro. A interface nasce para o polegar e cresce para a mesa.</p></div>
+  </div>
+</section>
+
+<!-- 9. Contato -->
+<section class="contact wrap" id="contato" aria-labelledby="ct-t">
+  <div class="mono label">(Contato)</div>
+  <h2 class="big" id="ct-t"><span>Vamos construir</span><span class="accent">algo real?</span></h2>
+  <div class="cta">
+    <a class="orb mag" data-cur="OI!" href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev/" target="_blank" rel="noopener">Falar<br>comigo ↗</a>
+    <div class="links">
+      <button type="button" id="mail" class="mail" data-cur="COPIAR">joaoaquino.dev@outlook.com <small class="mono" id="mailHint">copiar</small></button>
+      <a href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/joaoaquino-dev" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <footer class="mono"><span>© 2026 João Aquino</span><span>Feito à mão em São Paulo</span><span id="clock2">--:--</span></footer>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
