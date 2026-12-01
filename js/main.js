@@ -12,12 +12,12 @@
   const HAS_GSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const EMAIL = 'joaoaquino.dev@outlook.com';
 
-  /* ---------- Relógio de São Paulo ---------- */
+  /* ---------- Relógio no horário de Brasília ---------- */
   function initClock() {
     const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const tick = () => {
       const t = fmt.format(new Date());
-      $('#clock').textContent = `SÃO PAULO ${t}`;
+      $('#clock').textContent = `BRASÍLIA ${t}`;
       $('#clock2').textContent = `BRT ${t}`;
     };
     tick();
