@@ -1,36 +1,26 @@
-# João Aquino · Portfólio
+# João Aquino — Portfólio
 
-Site pessoal com meus produtos em produção: **Soma**, **Pellum** e **Studio Dinha Aquino**.
-HTML, CSS e JavaScript puros, sem etapa de build.
+Site pessoal apresentando minha experiência de desenvolvimento no INSS e meus quatro produtos em produção: **Pellum**, **Studio Dinha Aquino**, **Soma** e **Aquino Code**.
 
 **No ar:** https://joaoaquino-dev.github.io/portfolio/
 
-## Destaques
+## Princípios deste portfólio
 
-- Rolagem cinematográfica com GSAP ScrollTrigger e Lenis: zoom através da letra, galeria horizontal fixada, texto que acende palavra por palavra.
-- Grade de pontos em canvas que se curva ao redor do cursor.
-- **Commits ao vivo:** cada projeto mostra o total de commits e a data do último, lidos da API pública do GitHub a cada visita (com cache de 30 min). Se a API falhar, ficam os números escritos no HTML.
-- Página completa sem JavaScript ou com "reduzir movimento" ativado.
+- **HTML, CSS e JavaScript puros**, sem etapa de build e sem dependências externas.
+- **Carregamento imediato:** sem tela de carregamento artificial, com dimensões explícitas em todas as imagens para evitar layout shift (CLS).
+- **Telas reais + arquitetura:** cada projeto mostra capturas reais do sistema (com ampliação em `<dialog>` nativo) e um painel técnico com as decisões de banco de dados, segurança e entrega.
+- **Atividade real do GitHub:** número de commits e data da última atualização lidos da API pública do GitHub com cache de 30 minutos em `sessionStorage` e fallback estático no HTML.
+- **Acessibilidade e tema:** suporte a modo claro/escuro respeitando `prefers-color-scheme`, navegação por teclado nas abas e respeito a `prefers-reduced-motion`.
 
 ## Estrutura
 
+```text
+index.html        Estrutura semântica das seções
+css/style.css     Tokens de cor/tema, tipografia e layout responsivo
+js/main.js        Tema, abas de arquitetura, demo de protocolo, lightbox e GitHub API
+assets/           Currículo em PDF e telas reais dos projetos
+v1/               Versão anterior preservada para referência
 ```
-index.html        Marcação de todas as seções, em ordem e comentadas
-css/style.css     Tokens de cor no topo + estilos por seção (índice no início)
-js/main.js        Um módulo por recurso, todos iniciados em boot()
-assets/           Prints dos projetos
-```
-
-## Identidade visual
-
-| Token | Cor | Uso |
-|---|---|---|
-| `--bg` | `#f3f2ee` | papel (fundo) |
-| `--fg` | `#0e0e10` | tinta (texto) |
-| `--accent` | `#2b2bff` | ultramarino, a cor da marca |
-| `--signal` | `#ff5b2e` | laranja, só em detalhes |
-
-Tipografia: Bricolage Grotesque (títulos), Manrope (texto), JetBrains Mono (rótulos).
 
 ## Rodar localmente
 
@@ -38,14 +28,8 @@ Tipografia: Bricolage Grotesque (títulos), Manrope (texto), JetBrains Mono (ró
 python -m http.server 5173
 ```
 
-## Editar conteúdo
-
-- Projetos: blocos `<article class="panel">` em `index.html`
-- Commits ao vivo: atributo `data-repo` em `.p-stats` (formato `dono/repositorio`, precisa ser público)
-- Números: `.cell b[data-n]`
-- Stack: botões `.chip` dentro de cada `.layer`; a descrição fica em `data-role`
-- Cores: tokens no topo de `css/style.css`
+Depois abra `http://127.0.0.1:5173`.
 
 ## Deploy
 
-GitHub Pages a partir da branch `main`, pasta raiz. Todo push na `main` publica.
+Publicado no GitHub Pages a partir da branch `main` (pasta raiz).
