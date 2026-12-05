@@ -12,14 +12,18 @@
     if (!THREE) throw new Error('Three.js indisponível');
 
     const reduceMotion = !!options.reduceMotion;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
       alpha: false,
-      powerPreference: 'high-performance',
+      powerPreference: isCoarsePointer ? 'default' : 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    const isWebGL2 = !!(renderer.capabilities && renderer.capabilities.isWebGL2);
+    const usePost = isWebGL2 && !isCoarsePointer;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -63,91 +67,97 @@
     }
     scene.environment = buildStudioEnv();
 
-    /* ---------- 2. Pós-processamento cinematográfico (bloom sutil + vinheta + grão) ---------- */
-    let rtScene = new THREE.WebGLRenderTarget(
-      Math.max(2, Math.floor(window.innerWidth * renderer.getPixelRatio())),
-      Math.max(2, Math.floor(window.innerHeight * renderer.getPixelRatio())),
-      { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: 4 }
-    );
-    const postScene = new THREE.Scene();
-    const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    /* ---------- 2. Pós-processamento cinematográfico (desktop WebGL2; mobile renderiza direto sem FBO) ---------- */
+    let rtScene = null;
+    let postScene = null;
+    let postCam = null;
     const postUniforms = {
-      tDiffuse: { value: rtScene.texture },
+      tDiffuse: { value: null },
       uTime: { value: 0 },
       uVel: { value: 0 },
       uAspect: { value: window.innerWidth / window.innerHeight },
       uTexel: { value: new THREE.Vector2(1 / window.innerWidth, 1 / window.innerHeight) },
     };
-    const postMat = new THREE.ShaderMaterial({
-      uniforms: postUniforms,
-      depthTest: false,
-      depthWrite: false,
-      vertexShader: `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = vec4(position.xy, 0.0, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform sampler2D tDiffuse;
-        uniform float uTime;
-        uniform float uVel;
-        uniform float uAspect;
-        uniform vec2 uTexel;
-        varying vec2 vUv;
-
-        float hash(vec2 p) {
-          p = fract(p * vec2(123.34, 456.21));
-          p += dot(p, p + 45.32);
-          return fract(p.x * p.y);
-        }
-
-        void main() {
-          vec2 centered = vUv - 0.5;
-          float dist = length(centered * vec2(min(uAspect, 1.45), 1.0));
-
-          // Micro aberração óptica ao rolar rápido
-          float chroma = (0.0005 + min(abs(uVel), 1.4) * 0.0018) * smoothstep(0.3, 0.9, dist);
-          vec2 dir = normalize(centered + vec2(1e-5)) * chroma;
-          vec3 col = vec3(
-            texture2D(tDiffuse, vUv + dir).r,
-            texture2D(tDiffuse, vUv).g,
-            texture2D(tDiffuse, vUv - dir).b
-          );
-
-          // Bloom suave anamórfico apenas nos brilhos altos (displays + luzes de galeria)
-          vec3 glow = vec3(0.0);
-          vec2 px = uTexel * 5.0;
-          vec2 offsets[8];
-          offsets[0] = vec2( 1.4,  0.0);
-          offsets[1] = vec2(-1.4,  0.0);
-          offsets[2] = vec2( 0.0,  1.0);
-          offsets[3] = vec2( 0.0, -1.0);
-          offsets[4] = vec2( 1.0,  0.8);
-          offsets[5] = vec2(-1.0,  0.8);
-          offsets[6] = vec2( 1.0, -0.8);
-          offsets[7] = vec2(-1.0, -0.8);
-          for (int i = 0; i < 8; i++) {
-            vec3 s = texture2D(tDiffuse, vUv + offsets[i] * px).rgb;
-            float luma = dot(s, vec3(0.2126, 0.7152, 0.0722));
-            glow += s * smoothstep(0.58, 1.0, luma);
+    if (usePost) {
+      rtScene = new THREE.WebGLRenderTarget(
+        Math.max(2, Math.floor(window.innerWidth * renderer.getPixelRatio())),
+        Math.max(2, Math.floor(window.innerHeight * renderer.getPixelRatio())),
+        { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: 4 }
+      );
+      postUniforms.tDiffuse.value = rtScene.texture;
+      postScene = new THREE.Scene();
+      postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const postMat = new THREE.ShaderMaterial({
+        uniforms: postUniforms,
+        depthTest: false,
+        depthWrite: false,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position.xy, 0.0, 1.0);
           }
-          col += (glow / 8.0) * 0.24;
+        `,
+        fragmentShader: `
+          uniform sampler2D tDiffuse;
+          uniform float uTime;
+          uniform float uVel;
+          uniform float uAspect;
+          uniform vec2 uTexel;
+          varying vec2 vUv;
 
-          // Vinheta anamórfica suave
-          float vig = smoothstep(1.24, 0.3, dist);
-          col *= mix(0.72, 1.0, vig);
+          float hash(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+          }
 
-          // Grão orgânico microscópico
-          float grain = (hash(vUv * 920.0 + fract(uTime * 17.3)) - 0.5) * 0.022;
-          col += grain;
+          void main() {
+            vec2 centered = vUv - 0.5;
+            float dist = length(centered * vec2(min(uAspect, 1.45), 1.0));
 
-          gl_FragColor = vec4(col, 1.0);
-        }
-      `,
-    });
-    postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+            // Micro aberração óptica ao rolar rápido
+            float chroma = (0.0005 + min(abs(uVel), 1.4) * 0.0018) * smoothstep(0.3, 0.9, dist);
+            vec2 dir = normalize(centered + vec2(1e-5)) * chroma;
+            vec3 col = vec3(
+              texture2D(tDiffuse, vUv + dir).r,
+              texture2D(tDiffuse, vUv).g,
+              texture2D(tDiffuse, vUv - dir).b
+            );
+
+            // Bloom suave anamórfico apenas nos brilhos altos (displays + luzes de galeria)
+            vec3 glow = vec3(0.0);
+            vec2 px = uTexel * 5.0;
+            vec2 offsets[8];
+            offsets[0] = vec2( 1.4,  0.0);
+            offsets[1] = vec2(-1.4,  0.0);
+            offsets[2] = vec2( 0.0,  1.0);
+            offsets[3] = vec2( 0.0, -1.0);
+            offsets[4] = vec2( 1.0,  0.8);
+            offsets[5] = vec2(-1.0,  0.8);
+            offsets[6] = vec2( 1.0, -0.8);
+            offsets[7] = vec2(-1.0, -0.8);
+            for (int i = 0; i < 8; i++) {
+              vec3 s = texture2D(tDiffuse, vUv + offsets[i] * px).rgb;
+              float luma = dot(s, vec3(0.2126, 0.7152, 0.0722));
+              glow += s * smoothstep(0.58, 1.0, luma);
+            }
+            col += (glow / 8.0) * 0.24;
+
+            // Vinheta anamórfica suave
+            float vig = smoothstep(1.24, 0.3, dist);
+            col *= mix(0.72, 1.0, vig);
+
+            // Grão orgânico microscópico
+            float grain = (hash(vUv * 920.0 + fract(uTime * 17.3)) - 0.5) * 0.022;
+            col += grain;
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      });
+      postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+    }
 
     /* ---------- 3. Luzes da galeria ---------- */
     scene.add(new THREE.HemisphereLight(0xe4eeff, 0x161922, 0.85));
@@ -212,6 +222,7 @@
     };
     const floorMat = new THREE.ShaderMaterial({
       uniforms: floorUniforms,
+      extensions: { derivatives: true },
       vertexShader: `
         varying vec3 vWorld;
         void main() {
@@ -908,13 +919,15 @@
       postUniforms.uTexel.value.set(1 / Math.max(1, w), 1 / Math.max(1, h));
       dustUniforms.uPixelRatio.value = dpr;
 
-      rtScene.dispose();
-      rtScene = new THREE.WebGLRenderTarget(
-        Math.max(2, Math.floor(w * dpr)),
-        Math.max(2, Math.floor(h * dpr)),
-        { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: w < 900 ? 0 : 4 }
-      );
-      postUniforms.tDiffuse.value = rtScene.texture;
+      if (rtScene) {
+        rtScene.dispose();
+        rtScene = new THREE.WebGLRenderTarget(
+          Math.max(2, Math.floor(w * dpr)),
+          Math.max(2, Math.floor(h * dpr)),
+          { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: w < 900 ? 0 : 4 }
+        );
+        postUniforms.tDiffuse.value = rtScene.texture;
+      }
     }
 
     function setSlabVisibility(mesh, amount) {
@@ -1094,10 +1107,14 @@
       portalRing.rotation.z = time * 0.12 * m;
       portalGlow.rotation.z = -time * 0.18 * m;
 
-      renderer.setRenderTarget(rtScene);
-      renderer.render(scene, camera);
-      renderer.setRenderTarget(null);
-      renderer.render(postScene, postCam);
+      if (usePost && rtScene && postScene) {
+        renderer.setRenderTarget(rtScene);
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        renderer.render(postScene, postCam);
+      } else {
+        renderer.render(scene, camera);
+      }
     }
 
     rafId = requestAnimationFrame(tick);
@@ -1120,7 +1137,7 @@
       resize,
       destroy() {
         cancelAnimationFrame(rafId);
-        rtScene.dispose();
+        if (rtScene) rtScene.dispose();
         renderer.dispose();
       },
     };
