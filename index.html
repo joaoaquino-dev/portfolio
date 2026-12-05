@@ -1,479 +1,591 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>João Aquino — Desenvolvedor Full Stack · Java · Spring Boot · React</title>
-<meta name="description" content="Portfólio 3D de João Aquino, desenvolvedor full stack (estágio/júnior). Java 21, Spring Boot 3, React, TypeScript, PostgreSQL. Sistemas reais em produção.">
-<meta property="og:title" content="João Aquino — Desenvolvedor Full Stack">
-<meta property="og:description" content="Java · Spring Boot · React · TypeScript. Sistemas reais em produção, do banco ao deploy.">
-<meta name="theme-color" content="#06070e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#06070e; --surface:#12121a; --paper:#f3f2ee; --muted:rgba(243,242,238,.62); --faint:rgba(243,242,238,.14);
-  --accent:#2b2bff; --accent-2:#6f7bff; --signal:#ff5b2e;
-  --display:"Bricolage Grotesque", system-ui, sans-serif; --body:Manrope, system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
-  --pad:clamp(20px, 5vw, 88px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--paper);scroll-behavior:auto}
-body{font-family:var(--body);font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.loading{overflow:hidden}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--signal);color:#0b0b10}
-
-#gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0}
-.no-gl #gl{display:none}
-.no-gl body, body.no-gl{background:radial-gradient(1200px 700px at 75% 20%, #1a1d5a 0%, transparent 60%), radial-gradient(900px 600px at 10% 90%, #3a1408 0%, transparent 60%), var(--bg)}
-
-/* ---------- loader ---------- */
-#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .9s ease .2s, visibility 0s linear 1.2s}
-#loader.done{opacity:0;visibility:hidden}
-.ld{width:min(520px,80vw);font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
-.ld-row{display:flex;justify-content:space-between;margin-bottom:14px}
-.ld-pct{color:var(--paper);font-variant-numeric:tabular-nums}
-.ld-bar{height:1px;background:var(--faint);position:relative;overflow:hidden}
-.ld-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),var(--signal));transform-origin:left;transform:scaleX(0);transition:transform .25s ease}
-.ld-log{margin-top:18px;min-height:3.4em;color:rgba(243,242,238,.38);letter-spacing:.08em;text-transform:none}
-
-/* ---------- topo ---------- */
-.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad);mix-blend-mode:normal}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em}
-.mono{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;background:linear-gradient(135deg,var(--accent),#1515a8);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 8px 30px -8px var(--accent)}
-.nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(10,11,20,.45);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.nav a{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;color:var(--muted);transition:color .25s, background .25s}
-.nav a:hover,.nav a.on{color:var(--paper);background:rgba(255,255,255,.08)}
-.status{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08);color:#b9f5cf;white-space:nowrap}
-.status i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-
-/* ---------- trilho de capítulos ---------- */
-.rail{position:fixed;right:calc(var(--pad) * .45);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
-.rail a{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:transparent;transition:color .3s}
-.rail a b{width:18px;height:2px;border-radius:2px;background:rgba(243,242,238,.25);transition:width .4s cubic-bezier(.2,.8,.2,1), background .3s}
-.rail a.on{color:var(--paper)} .rail a.on b{width:38px;background:var(--signal)}
-.rail a:hover{color:var(--muted)}
-.counter{position:fixed;left:var(--pad);bottom:26px;z-index:20;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);display:flex;gap:18px;align-items:center}
-.counter .bar{width:120px;height:1px;background:var(--faint);position:relative}
-.counter .bar i{position:absolute;inset:0;background:var(--paper);transform-origin:left;transform:scaleX(0)}
-
-/* ---------- seções ---------- */
-main{position:relative;z-index:10}
-.sec{min-height:135vh;display:flex;align-items:center;padding:120px var(--pad);position:relative}
-.sec.hero{min-height:118vh;align-items:center}
-.sec.hero::before{content:"";position:absolute;inset:0 40% 0 0;background:radial-gradient(70% 60% at 20% 50%,rgba(6,7,14,.72),transparent 75%);pointer-events:none}
-.card{max-width:560px;position:relative}
-.glass{padding:34px 36px;border-radius:24px;background:linear-gradient(180deg,rgba(14,15,26,.62),rgba(8,9,16,.5));border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
-.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--signal)}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(64px,11vw,184px);line-height:.86;letter-spacing:-.045em}
-h1 .o{color:transparent;-webkit-text-stroke:1.5px rgba(243,242,238,.85)}
-h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,5.4vw,82px);line-height:.95;letter-spacing:-.035em;margin-bottom:18px}
-h3{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em}
-.big{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,54px);line-height:1.04;letter-spacing:-.03em}
-.big em,h2 em{font-style:normal;background:linear-gradient(90deg,#8b93ff,var(--signal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-family:var(--display);font-weight:700;font-size:clamp(20px,1.9vw,28px);margin-top:28px;letter-spacing:-.01em}
-.role span{color:var(--muted);font-weight:600}
-p.lede{font-size:clamp(16px,1.25vw,19px);color:var(--muted);margin-top:16px;max-width:520px}
-.hero .card{max-width:760px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{--c:var(--paper);display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14.5px;padding:15px 22px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.2,.8,.2,1), background .3s, border-color .3s;will-change:transform}
-.btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
-.btn.primary{background:var(--paper);color:#0b0b12;border-color:var(--paper)}
-.btn.primary:hover{background:#fff}
-.btn svg{width:16px;height:16px}
-.scrollcue{position:absolute;left:var(--pad);bottom:72px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);display:flex;align-items:center;gap:12px}
-.scrollcue i{width:1px;height:46px;background:linear-gradient(var(--paper),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-ul.pts{list-style:none;margin-top:20px;display:grid;gap:12px}
-ul.pts li{position:relative;padding-left:22px;color:rgba(243,242,238,.78);font-size:15.5px}
-ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--signal)}
-.meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
-.meta b{color:var(--paper);font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tags span{font-family:var(--mono);font-size:12px;font-weight:600;padding:7px 11px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(243,242,238,.86)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.stat{padding:18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
-.stat b{display:block;font-family:var(--display);font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1}
-.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.35}
-
-.proj .num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--pc);margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.proj .num::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc);box-shadow:0 0 18px var(--pc)}
-.proj h2{color:var(--paper)}
-.proj .link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--pc);border-bottom:1px solid currentColor;padding-bottom:3px}
-.proj .link:hover{color:var(--paper)}
-
-.stackgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.sg{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
-.sg h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--signal);margin-bottom:8px;font-weight:600}
-.sg p{font-size:14px;color:rgba(243,242,238,.82);line-height:1.5}
-
-.contato{justify-content:center;text-align:center;min-height:120vh}
-.contato .card{max-width:980px;margin:0 auto}
-.contato::before{content:"";position:absolute;inset:10% 0;background:radial-gradient(50% 50% at 50% 50%,rgba(6,7,14,.7),transparent 80%);pointer-events:none}
-.contato .eyebrow{justify-content:center}
-.contato h2{font-size:clamp(46px,8vw,128px)}
-.contato .cta{justify-content:center}
-.mail{display:inline-flex;align-items:center;gap:14px;margin-top:18px;font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.02em;border-bottom:2px solid rgba(243,242,238,.2);padding-bottom:6px;transition:border-color .3s}
-.mail:hover{border-color:var(--signal)}
-.copied{font-family:var(--mono);font-size:12px;color:#b9f5cf;height:18px;margin-top:10px;opacity:0;transition:opacity .3s}
-.copied.on{opacity:1}
-footer{position:relative;z-index:10;padding:28px var(--pad) 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:rgba(243,242,238,.45);letter-spacing:.06em;border-top:1px solid rgba(255,255,255,.06);background:linear-gradient(transparent,rgba(6,7,14,.85))}
-
-/* ---------- HUD 3D ---------- */
-#hud{position:fixed;inset:0;z-index:5;pointer-events:none}
-.tag3d{position:absolute;left:0;top:0;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;white-space:nowrap;padding:6px 11px 6px 22px;border-radius:999px;background:rgba(8,9,16,.72);border:1px solid var(--c);color:var(--paper);will-change:transform,opacity}
-.tag3d::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-
-/* ---------- revelação ---------- */
-.rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.8,.2,1), transform 1.1s cubic-bezier(.2,.8,.2,1), filter 1s ease;transition-delay:calc(var(--d,0) * 90ms)}
-.in .rv{opacity:1;transform:none;filter:none}
-.line{display:block;overflow:hidden}
-.line > span{display:block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 110ms + 200ms)}
-.in .line > span{transform:none}
-
-/* ---------- cursor ---------- */
-.cur,.cur-dot{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;mix-blend-mode:difference}
-.cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid #fff;transition:width .3s, height .3s, margin .3s, opacity .3s}
-.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}
-.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
-@media (hover:none),(pointer:coarse){.cur,.cur-dot{display:none}}
-
-/* ---------- responsivo ---------- */
-@media (max-width:900px){
-  .nav{display:none}
-  .rail{display:none}
-  .status{font-size:10px;padding:7px 11px}
-  .brand span:last-child{display:none}
-  .sec{align-items:flex-end;padding:62vh 14px 60px;min-height:150vh}
-  .sec.hero{align-items:flex-end;padding:0 18px 60px;min-height:100vh}
-  .sec.hero::before{inset:30% 0 0 0;background:linear-gradient(transparent,rgba(6,7,14,.8) 45%)}
-  h1{font-size:clamp(64px,19vw,110px)}
-  .contato{padding-top:120px}
-  .glass{padding:24px 22px;border-radius:20px}
-  .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
-  .stat{padding:12px}.stat b{font-size:28px}.stat span{font-size:11px}
-  .stackgrid{grid-template-columns:1fr}
-  .scrollcue{display:none}
-  .counter{display:none}
-  .contato{align-items:center}
-  .tag3d{font-size:9.5px;padding:4px 8px 4px 18px}
-}
-@media (prefers-reduced-motion:reduce){
-  .rv,.line>span{transition:none!important;opacity:1;transform:none;filter:none}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>João Aquino — Desenvolvedor Full Stack (Java, Spring Boot, React)</title>
+  <meta name="description" content="Portfólio de João Aquino, desenvolvedor full stack com foco em back-end Java. Estagiário de desenvolvimento no INSS e criador de Pellum, Studio Dinha Aquino, Soma e Aquino Code.">
+  <meta property="og:title" content="João Aquino — Desenvolvedor Full Stack">
+  <meta property="og:description" content="Sistemas em produção com Java 21, Spring Boot 3, PostgreSQL, React e TypeScript.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4fd8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3EJA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ja-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#101214' : '#fafafa';
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="loading">
-<canvas id="gl" aria-hidden="true"></canvas>
-<div id="hud" aria-hidden="true"></div>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-<div id="loader" role="status" aria-live="polite">
-  <div class="ld">
-    <div class="ld-row"><span>João Aquino · Portfólio</span><span class="ld-pct" id="ldPct">000</span></div>
-    <div class="ld-bar"><i id="ldBar"></i></div>
-    <div class="ld-log" id="ldLog">&gt; compilando shaders...</div>
-  </div>
-</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="João Aquino — Início">
+        <span class="brand-mark" aria-hidden="true">JA</span>
+        <span class="brand-name">João Aquino</span>
+      </a>
 
-<header class="top">
-  <a class="brand" href="#inicio" data-go="0"><span class="mono">JA</span><span>João Aquino</span></a>
-  <nav class="nav" aria-label="Seções">
-    <a href="#sobre" data-go="1">Sobre</a>
-    <a href="#experiencia" data-go="2">Experiência</a>
-    <a href="#projetos" data-go="3">Projetos</a>
-    <a href="#stack" data-go="7">Stack</a>
-    <a href="#contato" data-go="8">Contato</a>
-  </nav>
-  <div class="status"><i></i>Aberto a estágio · júnior</div>
-</header>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#stack">Stack</a>
+        <a href="#contato">Contato</a>
+      </nav>
 
-<aside class="rail" aria-hidden="true" id="rail"></aside>
-<div class="counter" aria-hidden="true"><span id="cnt">00 / 08</span><span class="bar"><i id="cntBar"></i></span><span id="cntName">INÍCIO</span></div>
-
-<main>
-  <!-- 00 · HERO -->
-  <section class="sec hero" id="inicio" data-k="0" data-name="Início">
-    <div class="card">
-      <div class="eyebrow rv">Portfólio · 2026 · Brasília/DF</div>
-      <h1><span class="line"><span>João</span></span><span class="line" style="--d:1"><span class="o">Aquino</span></span></h1>
-      <div class="role rv" style="--d:3">Desenvolvedor Full Stack<br><span>Java · Spring Boot · React · TypeScript</span></div>
-      <p class="lede rv" style="--d:4">Construo sistemas do banco ao deploy — e coloco no ar para gente de verdade usar.</p>
-      <div class="cta rv" style="--d:5">
-        <a class="btn primary mag" href="#projetos" data-go="3">Ver projetos
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-        <a class="btn mag" href="assets/curriculo-joao-aquino.pdf" download>Baixar currículo</a>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="header-cv" href="assets/curriculo-joao-aquino.pdf" download>Currículo</a>
       </div>
     </div>
-    <div class="scrollcue"><i></i>ROLE PARA ENTRAR</div>
-  </section>
+  </header>
 
-  <!-- 01 · SOBRE -->
-  <section class="sec" id="sobre" data-k="1" data-name="Sobre">
-    <div class="card glass">
-      <div class="eyebrow rv">01 — Quem escreve o código</div>
-      <p class="big rv" style="--d:1">Vigilante à noite. Estagiário de TI de manhã. <em>Desenvolvedor o tempo todo.</em></p>
-      <p class="lede rv" style="--d:2">Estudo Engenharia de Software (Estácio, 2029) enquanto trabalho em escala 12x36 e faço estágio no INSS. Essa rotina me ensinou o que curso nenhum ensina: disciplina, foco no que importa e entregar mesmo com pouco tempo.</p>
-      <div class="stats rv" style="--d:3">
-        <div class="stat"><b data-count="4">0</b><span>sistemas em produção</span></div>
-        <div class="stat"><b data-count="219">0</b><span>sincronizações reais no Soma</span></div>
-        <div class="stat"><b data-count="25">0</b><span>testes automatizados num só projeto</span></div>
+  <main id="conteudo">
+    <!-- Abertura -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <p class="hero-context">Brasília, DF — Estagiário de desenvolvimento no INSS</p>
+          <h1 id="hero-title">João Aquino</h1>
+          <p class="hero-lead">
+            Desenvolvedor full stack com foco em back-end Java. Construo sistemas web completos, da modelagem no PostgreSQL ao deploy em produção.
+          </p>
+          <p class="hero-bio">
+            Estudante de Engenharia de Software na Estácio. No INSS, integro uma equipe de três desenvolvedores em um sistema de fiscalização de contratos públicos com Java 21, Spring Boot 3 e React. Fora do trabalho, mantenho quatro projetos próprios no ar.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="assets/curriculo-joao-aquino.pdf" download>Baixar currículo (PDF)</a>
+            <a class="btn btn-secondary" href="https://github.com/joaoaquino-dev" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <aside class="hero-index" aria-label="Resumo rápido de sistemas em produção">
+          <div class="index-header">
+            <span class="index-title">Em produção</span>
+            <span class="index-meta">4 sistemas</span>
+          </div>
+          <ol class="index-list">
+            <li>
+              <a href="#projeto-pellum">
+                <span class="index-name">Pellum</span>
+                <span class="index-desc">SaaS multi-tenant para clínicas</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projeto-studio">
+                <span class="index-name">Studio Dinha Aquino</span>
+                <span class="index-desc">Agendamento online + Pix EMV</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projeto-soma">
+                <span class="index-name">Soma</span>
+                <span class="index-desc">Finanças mensais com leitura por IA</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projeto-aquino-code">
+                <span class="index-name">Aquino Code</span>
+                <span class="index-desc">App local de IA em Node.js puro</span>
+              </a>
+            </li>
+          </ol>
+          <div class="index-foot">
+            <span>Buscando vaga de estágio ou dev júnior</span>
+            <a href="#contato">Entrar em contato</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projetos em produção -->
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="projetos-title">Projetos em produção</h2>
+          <p class="section-sub">
+            Sistemas reais usados no dia a dia. Em cada projeto, alterne entre a visão do produto e as decisões de arquitetura no banco e no servidor.
+          </p>
+        </div>
+
+        <div class="projects">
+          <!-- 1. Pellum -->
+          <article class="project" id="projeto-pellum" data-repo="joaoaquino-dev/pellum">
+            <div class="project-body">
+              <div class="project-meta">
+                <span>SaaS multi-tenant</span>
+                <span class="repo-live" data-live>111 commits</span>
+              </div>
+              <h3>Pellum</h3>
+              <p class="project-summary">
+                Plataforma de gestão para clínicas e profissionais de estética: agenda, prontuário de pacientes, precificação pelo custo real dos insumos, controle de estoque por lote e financeiro.
+              </p>
+
+              <div class="view-tabs" role="tablist" aria-label="Detalhes do Pellum">
+                <button type="button" class="tab-btn" role="tab" id="tab-pellum-prod" aria-selected="true" aria-controls="panel-pellum-prod">Produto</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-pellum-arch" aria-selected="false" aria-controls="panel-pellum-arch">Arquitetura</button>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-pellum-prod" aria-labelledby="tab-pellum-prod">
+                <ul class="detail-list">
+                  <li>Cada clínica opera isolada no mesmo banco de dados, vendo exclusivamente seus próprios agendamentos, pacientes e movimentações.</li>
+                  <li>Cálculo de margem a partir do custo real de cada insumo usado no procedimento, com alerta de validade por lote.</li>
+                  <li>Evoluído junto a profissionais de estética, com foco em uso rápido no celular entre um atendimento e outro.</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-pellum-arch" aria-labelledby="tab-pellum-arch" hidden>
+                <div class="arch-card">
+                  <dl class="arch-specs">
+                    <div>
+                      <dt>Isolamento</dt>
+                      <dd>Row Level Security (RLS) no PostgreSQL vinculando toda leitura e escrita ao identificador da clínica autenticada.</dd>
+                    </div>
+                    <div>
+                      <dt>Integridade</dt>
+                      <dd>Escritas críticas concentradas em RPCs transacionais e controle de concorrência otimista para evitar sobrescrita simultânea.</dd>
+                    </div>
+                    <div>
+                      <dt>Entrega</dt>
+                      <dd>Bundle em <code>esbuild</code>, suíte de testes automatizados, auditoria de segurança documentada e deploy contínuo na Netlify.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <p class="stack-line">JavaScript, PostgreSQL, Supabase (Auth, RLS, RPCs), esbuild, Netlify</p>
+
+              <div class="project-links">
+                <a class="link-primary" href="https://usepellum.netlify.app/conheca/" target="_blank" rel="noopener">Abrir página do Pellum</a>
+                <a class="link-muted" href="https://github.com/joaoaquino-dev/pellum" target="_blank" rel="noopener">Código no GitHub</a>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <button type="button" class="media-trigger browser-frame" data-lightbox="assets/pellum-showcase.png" data-caption="Pellum — página de apresentação e visão geral financeira da clínica">
+                <span class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">usepellum.netlify.app/conheca</span>
+                </span>
+                <img src="assets/pellum-showcase.png" width="1280" height="800" loading="eager" decoding="async" alt="Tela inicial do Pellum mostrando visão geral financeira e agenda para clínicas de estética">
+                <span class="media-zoom-hint">Ampliar tela</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Studio Dinha Aquino -->
+          <article class="project project-reverse" id="projeto-studio" data-repo="joaoaquino-dev/studio-dinha-aquino">
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Cliente real em produção</span>
+                <span class="repo-live" data-live>22 commits</span>
+              </div>
+              <h3>Studio Dinha Aquino</h3>
+              <p class="project-summary">
+                Agendamento online mobile-first e painel administrativo feitos para um estúdio real. A cliente escolhe os procedimentos, consulta horários livres em tempo real e paga o sinal via Pix.
+              </p>
+
+              <div class="view-tabs" role="tablist" aria-label="Detalhes do Studio Dinha Aquino">
+                <button type="button" class="tab-btn" role="tab" id="tab-studio-prod" aria-selected="true" aria-controls="panel-studio-prod">Produto</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-studio-arch" aria-selected="false" aria-controls="panel-studio-arch">Arquitetura</button>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-studio-prod" aria-labelledby="tab-studio-prod">
+                <ul class="detail-list">
+                  <li>Cálculo automático de horários disponíveis somando a duração dos procedimentos selecionados sem sobrepor a agenda.</li>
+                  <li>Geração do código Pix Copia e Cola do sinal diretamente na reserva, sem depender de gateway pago.</li>
+                  <li>Painel administrativo para confirmar reservas e disparar lembretes do dia seguinte no WhatsApp com um toque.</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-studio-arch" aria-labelledby="tab-studio-arch" hidden>
+                <div class="arch-card">
+                  <dl class="arch-specs">
+                    <div>
+                      <dt>Pix EMV / BR Code</dt>
+                      <dd>Gerador implementado à mão em TypeScript seguindo a especificação do Banco Central, incluindo cálculo de checksum <code>CRC16-CCITT</code>.</dd>
+                    </div>
+                    <div>
+                      <dt>Segurança</dt>
+                      <dd>Reserva executada por RPC <code>SECURITY DEFINER</code> que valida expediente no fuso de Brasília; visitantes anônimos não leem nenhuma linha de agendamentos.</dd>
+                    </div>
+                    <div>
+                      <dt>Pipeline</dt>
+                      <dd>React 19, TypeScript estrito, Tailwind CSS, Supabase e verificação automatizada no GitHub Actions.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <p class="stack-line">React 19, TypeScript, Vite, Tailwind CSS, Supabase, GitHub Actions</p>
+
+              <div class="project-links">
+                <a class="link-primary" href="https://studio-dinha-aquino.vercel.app" target="_blank" rel="noopener">Abrir agendamento</a>
+                <a class="link-muted" href="https://github.com/joaoaquino-dev/studio-dinha-aquino" target="_blank" rel="noopener">Código no GitHub</a>
+              </div>
+            </div>
+
+            <div class="project-media media-phones">
+              <button type="button" class="media-trigger phone-frame" data-lightbox="assets/studio-inicio.jpg" data-caption="Studio Dinha Aquino — tela inicial mobile com próxima vaga e chamada de reserva">
+                <img src="assets/studio-inicio.jpg" width="780" height="1688" decoding="async" alt="Tela inicial do aplicativo Studio Dinha Aquino exibindo próxima vaga disponível e botão para reservar horário">
+              </button>
+              <button type="button" class="media-trigger phone-frame phone-offset" data-lightbox="assets/studio-servicos.jpg" data-caption="Studio Dinha Aquino — carta de serviços com duração, preço e valor do sinal via Pix">
+                <img src="assets/studio-servicos.jpg" width="780" height="1688" decoding="async" alt="Carta de serviços do Studio Dinha Aquino com procedimentos, duração e cálculo do sinal">
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Soma -->
+          <article class="project" id="projeto-soma" data-repo="joaoaquino-dev/soma">
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Uso diário · 219 sincronizações</span>
+                <span class="repo-live" data-live>60 commits</span>
+              </div>
+              <h3>Soma</h3>
+              <p class="project-summary">
+                Planejamento financeiro mensal que separa contas fixas de faturas de cartão, projeta parcelas pelos próximos seis meses e usa IA multimodal para transformar fotos de notas e faturas em lançamentos.
+              </p>
+
+              <div class="view-tabs" role="tablist" aria-label="Detalhes do Soma">
+                <button type="button" class="tab-btn" role="tab" id="tab-soma-prod" aria-selected="true" aria-controls="panel-soma-prod">Produto</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-soma-arch" aria-selected="false" aria-controls="panel-soma-arch">Arquitetura</button>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-soma-prod" aria-labelledby="tab-soma-prod">
+                <ul class="detail-list">
+                  <li>Lançamento rápido por texto livre, print ou foto de comprovante: o app identifica o cartão e sugere somar na fatura correspondente.</li>
+                  <li>Navegação mês a mês com preparação automática do mês seguinte, avançando parcelas e preservando despesas fixas.</li>
+                  <li>Usado diariamente no celular e no computador, com 219 sincronizações reais registradas em produção.</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-soma-arch" aria-labelledby="tab-soma-arch" hidden>
+                <div class="arch-card">
+                  <dl class="arch-specs">
+                    <div>
+                      <dt>IA com contrato</dt>
+                      <dd>Chamadas à Gemini API isoladas em <code>Supabase Edge Functions</code> (sem chave exposta no cliente), exigindo resposta em JSON estruturado validado antes de preencher o formulário.</dd>
+                    </div>
+                    <div>
+                      <dt>Sincronização</dt>
+                      <dd>Persistência com RLS por usuário, salvamento automático com debounce e concorrência otimista para detectar edições feitas em outro dispositivo.</dd>
+                    </div>
+                    <div>
+                      <dt>Qualidade</dt>
+                      <dd>25 testes automatizados cobrindo cálculos de fatura, parcelamento e projeção mensal.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <p class="stack-line">React, Vite, Tailwind CSS, Supabase (PostgreSQL, RLS, Edge Functions), Gemini API</p>
+
+              <div class="project-links">
+                <a class="link-primary" href="https://joaoaquino-dev.github.io/soma/" target="_blank" rel="noopener">Abrir Soma</a>
+                <a class="link-muted" href="https://github.com/joaoaquino-dev/soma" target="_blank" rel="noopener">Código no GitHub</a>
+              </div>
+            </div>
+
+            <div class="project-media media-stack">
+              <button type="button" class="media-trigger browser-frame" data-lightbox="assets/soma-ia.png" data-caption="Soma — modal de lançamento rápido com preenchimento por IA reconhecendo compra no cartão">
+                <span class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">joaoaquino-dev.github.io/soma</span>
+                </span>
+                <img src="assets/soma-ia.png" width="1024" height="852" decoding="async" alt="Tela de novo lançamento do Soma com reconhecimento por IA somando compra de 180 reais no Cartão Nubank">
+                <span class="media-zoom-hint">Ampliar tela</span>
+              </button>
+              <button type="button" class="media-trigger sub-shot" data-lightbox="assets/soma-resumo.png" data-caption="Soma — painel mensal com rendas, despesas, saldo previsto e previsão de parcelas">
+                <img src="assets/soma-resumo.png" width="1024" height="551" decoding="async" alt="Resumo mensal do Soma mostrando rendas do mês, despesas, saldo previsto e previsão de parcelas">
+                <span class="sub-shot-label">Resumo mensal e previsão de 6 meses</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Aquino Code -->
+          <article class="project project-reverse" id="projeto-aquino-code" data-repo="joaoaquino-dev/aquinos-hub">
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Node.js 22 puro · zero dependências npm</span>
+                <span class="repo-live" data-live>118 commits</span>
+              </div>
+              <h3>Aquino Code</h3>
+              <p class="project-summary">
+                Aplicativo desktop local que reúne Claude e Gemini no mesmo ambiente usando os CLIs oficiais, sem chaves de API. Construído em Node.js puro com SQLite embutido, diff visual e aprovação explícita de ações.
+              </p>
+
+              <div class="view-tabs" role="tablist" aria-label="Detalhes do Aquino Code">
+                <button type="button" class="tab-btn" role="tab" id="tab-hub-prod" aria-selected="true" aria-controls="panel-hub-prod">Produto</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-hub-arch" aria-selected="false" aria-controls="panel-hub-arch">Arquitetura</button>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-hub-prod" aria-labelledby="tab-hub-prod">
+                <ul class="detail-list">
+                  <li>Toda edição de arquivo ou execução de comando passa por um cartão de aprovação com diff visual antes de tocar o disco.</li>
+                  <li>Permite alternar entre os dois agentes na mesma pasta de projeto, com histórico local persistido e rebobinável.</li>
+                  <li>Inclui automação de navegador ao vivo via Chrome DevTools Protocol (CDP) exposta como servidor MCP próprio.</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-hub-arch" aria-labelledby="tab-hub-arch" hidden>
+                <div class="arch-card">
+                  <dl class="arch-specs">
+                    <div>
+                      <dt>Protocolos via stdin</dt>
+                      <dd>Processos iniciados sem shell (<code>spawn</code> direto); mensagens trafegam via <code>stream-json</code> no CLI do Claude e <code>JSON-RPC/ACP</code> no CLI do Gemini.</dd>
+                    </div>
+                    <div>
+                      <dt>Isolamento local</dt>
+                      <dd>Servidor <code>node:http</code> restrito a <code>127.0.0.1</code>, persistência em <code>node:sqlite</code> nativo e validação estrita de caminhos em <code>src/fs.js</code>.</dd>
+                    </div>
+                    <div>
+                      <dt>Testes</dt>
+                      <dd>Suíte modular usando <code>node:test</code> (um arquivo por módulo) executada em CI no GitHub Actions.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <p class="stack-line">Node.js 22 (node:http, node:sqlite, node:test), JavaScript, CDP, MCP</p>
+
+              <div class="project-links">
+                <a class="link-primary" href="https://github.com/joaoaquino-dev/aquinos-hub" target="_blank" rel="noopener">Ver repositório no GitHub</a>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <div class="hub-preview" aria-label="Demonstração do fluxo de protocolos e aprovação do Aquino Code">
+                <div class="hub-bar">
+                  <span class="hub-title">127.0.0.1:3777</span>
+                  <div class="hub-switcher" role="group" aria-label="Alternar protocolo de demonstração">
+                    <button type="button" class="hub-pill is-active" data-proto="claude" aria-pressed="true">claude · stream-json</button>
+                    <button type="button" class="hub-pill" data-proto="agy" aria-pressed="false">agy · JSON-RPC</button>
+                  </div>
+                </div>
+                <div class="hub-body">
+                  <div class="hub-stream" id="hubStream">
+                    <div class="hub-row">
+                      <span class="hub-k">transport</span>
+                      <code id="hubTransport">stdin / stdout (stream-json, shell: false)</code>
+                    </div>
+                    <div class="hub-row">
+                      <span class="hub-k">storage</span>
+                      <code>node:sqlite · data/hub.db (local)</code>
+                    </div>
+                    <div class="hub-row">
+                      <span class="hub-k">bridge</span>
+                      <code id="hubBridge">src/models.js → aprovação antes de escrita</code>
+                    </div>
+                  </div>
+                  <div class="hub-diff" aria-label="Exemplo de cartão de aprovação de edição">
+                    <div class="hub-diff-head">
+                      <span id="hubFile">src/fs.js</span>
+                      <span class="hub-badge">Aguardando aprovação</span>
+                    </div>
+                    <pre class="hub-code" id="hubCode"><span class="diff-ctx">  const full = path.resolve(root, rel);</span>
+<span class="diff-del">- if (!full.startsWith(root)) throw new Error('denied');</span>
+<span class="diff-add">+ const relPath = path.relative(root, full);</span>
+<span class="diff-add">+ if (relPath.startsWith('..') || path.isAbsolute(relPath))</span>
+<span class="diff-add">+   throw new Error('Caminho fora do workspace');</span></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiência e Formação -->
+    <section class="section section-tinted" id="experiencia" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="exp-title">Experiência e formação</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-aside">
+              <p class="timeline-period">nov/2026 — atual</p>
+              <p class="timeline-place">INSS · Brasília, DF</p>
+            </div>
+            <div class="timeline-content">
+              <h3>Estagiário de TI — Desenvolvimento de Software</h3>
+              <p class="timeline-lead">
+                Atuo em uma equipe de três desenvolvedores na construção de um sistema de fiscalização de contratos administrativos, cobrindo ordens de serviço, glosas, empenhos e pagamentos.
+              </p>
+              <ul class="detail-list">
+                <li>Migração de um protótipo em HTML usado na rotina de fiscalização para uma arquitetura com API REST em Spring Boot 3 e interface em React + TypeScript, preservando e documentando as regras de negócio.</li>
+                <li>Participação nas decisões de arquitetura registradas em ADRs: monólito modular, API versionada com OpenAPI, autenticação JWT em cookie <code>httpOnly</code>, controle de acesso baseado em papéis (RBAC) e auditoria imutável no PostgreSQL 16.</li>
+                <li>Rotina de engenharia com Kanban e limite de WIP, pull requests com revisão cruzada, Conventional Commits e pipeline de CI no GitHub Actions.</li>
+              </ul>
+              <p class="stack-line">Java 21, Spring Boot 3, PostgreSQL 16, Flyway, React, TypeScript, Docker, GitHub Actions</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-aside">
+              <p class="timeline-period">atual</p>
+              <p class="timeline-place">Global Segurança · Brasília, DF</p>
+            </div>
+            <div class="timeline-content">
+              <h3>Vigilante — Escala 12×36 noturna</h3>
+              <p class="timeline-lead">
+                Conciliada com o estágio de TI durante o dia e a graduação em Engenharia de Software. Rotina que exige organização rigorosa de tempo, constância na entrega e registro preciso de ocorrências.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-aside">
+              <p class="timeline-period">2025 — 2029</p>
+              <p class="timeline-place">Estácio · EAD</p>
+            </div>
+            <div class="timeline-content">
+              <h3>Bacharelado em Engenharia de Software</h3>
+              <p class="timeline-lead">
+                2º semestre concluído, com previsão de conclusão em 2029. Foco complementar em arquitetura back-end Java, banco de dados relacional e testes automatizados.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outros projetos + Stack -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="stack-title">Stack técnica</h2>
+          <p class="section-sub">
+            Ferramentas que uso hoje no estágio e nos projetos em produção. Meu foco principal de carreira é back-end com Java e Spring Boot.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h3>Back-end</h3>
+            <p>Java 21, Spring Boot 3 (Web, Security, Data JPA, Validation), Maven, Node.js, Express, APIs REST, OpenAPI/Swagger, JWT, Flyway, Prisma.</p>
+          </div>
+          <div class="stack-group">
+            <h3>Banco de dados</h3>
+            <p>PostgreSQL, SQL, Row Level Security (RLS), funções transacionais (RPCs), Supabase, SQLite, MongoDB, MariaDB.</p>
+          </div>
+          <div class="stack-group">
+            <h3>Front-end</h3>
+            <p>React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite, interfaces responsivas mobile-first e acessibilidade.</p>
+          </div>
+          <div class="stack-group">
+            <h3>Qualidade e entrega</h3>
+            <p>JUnit 5, testes automatizados, Docker, Git, revisão de PRs, Conventional Commits, GitHub Actions (CI/CD), Netlify, Vercel.</p>
+          </div>
+        </div>
+
+        <div class="other-work" aria-labelledby="other-title">
+          <div class="other-head">
+            <h3 id="other-title">Outros repositórios públicos</h3>
+            <a href="https://github.com/joaoaquino-dev?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub</a>
+          </div>
+          <ul class="repo-table">
+            <li>
+              <a href="https://github.com/joaoaquino-dev/guarita-log" target="_blank" rel="noopener">
+                <span class="repo-name">Guarita Log</span>
+                <span class="repo-desc">Passagem de turno digital para vigilantes: checklist de equipamentos, ocorrências e histórico.</span>
+                <span class="repo-tech">React · TypeScript</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/joaoaquino-dev/node-express-prisma-crud" target="_blank" rel="noopener">
+                <span class="repo-name">API de Cadastro de Usuários</span>
+                <span class="repo-desc">API REST com CRUD completo, validação de entrada e persistência em banco orientado a documentos.</span>
+                <span class="repo-tech">Node.js · Express · Prisma · MongoDB</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/joaoaquino-dev/react-vite-crud" target="_blank" rel="noopener">
+                <span class="repo-name">React Vite CRUD</span>
+                <span class="repo-desc">Interface de cadastro de usuários consumindo a API REST própria em Node e Prisma.</span>
+                <span class="repo-tech">React · Vite</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="section section-contact" id="contato" aria-labelledby="contato-title">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="contato-title">Contato</h2>
+          <p class="contact-lead">
+            Estou em busca da minha primeira oportunidade como desenvolvedor júnior ou estagiário de desenvolvimento, especialmente em times de back-end Java ou full stack.
+          </p>
+          <p class="contact-note">
+            Respondo rápido por e-mail ou LinkedIn. Se preferir avaliar o resumo em uma página, o currículo em PDF está pronto para download.
+          </p>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-email-row">
+            <a class="contact-email" href="mailto:joaoaquino.dev@outlook.com">joaoaquino.dev@outlook.com</a>
+            <button type="button" class="btn-copy" id="copyEmail" data-email="joaoaquino.dev@outlook.com">Copiar</button>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/joaoaquino-dev" target="_blank" rel="noopener">GitHub</a>
+            <a href="assets/curriculo-joao-aquino.pdf" download>Baixar currículo (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>João Aquino — Brasília, DF</span>
+      <span>HTML, CSS e JavaScript puros</span>
+      <a href="https://github.com/joaoaquino-dev/portfolio" target="_blank" rel="noopener">Código deste portfólio</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox nativo acessível -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <p id="lightboxCaption"></p>
+        <button type="button" class="lightbox-close" id="lightboxClose" autofocus>Fechar</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" alt="">
       </div>
     </div>
-  </section>
+  </dialog>
 
-  <!-- 02 · EXPERIÊNCIA -->
-  <section class="sec" id="experiencia" data-k="2" data-name="Experiência">
-    <div class="card glass">
-      <div class="eyebrow rv">02 — Experiência</div>
-      <h2 class="rv" style="--d:1">INSS <em>·</em> Estágio em TI</h2>
-      <div class="meta rv" style="--d:2"><span><b>Desenvolvimento de Software</b></span><span>nov/2026 — atual</span><span>Brasília/DF</span></div>
-      <p class="lede rv" style="--d:3">Num time de 3 devs, construo um sistema de fiscalização de contratos públicos: ordens de serviço, glosas, empenhos e pagamentos.</p>
-      <ul class="pts">
-        <li class="rv" style="--d:4">Migração de um protótipo em HTML para API REST em Spring Boot + SPA em React, preservando e documentando as regras de negócio.</li>
-        <li class="rv" style="--d:5">Decisões de arquitetura em ADRs: monólito modular, API versionada com OpenAPI, JWT em cookie httpOnly, RBAC e auditoria imutável no PostgreSQL.</li>
-        <li class="rv" style="--d:6">Kanban com limite de WIP, PRs com revisão cruzada, Conventional Commits e CI no GitHub Actions.</li>
-      </ul>
-      <div class="tags rv" style="--d:7"><span>Java 21</span><span>Spring Boot 3</span><span>PostgreSQL 16</span><span>Flyway</span><span>React</span><span>TypeScript</span><span>Docker</span></div>
-    </div>
-  </section>
-
-  <!-- 03 · PROJETOS -->
-  <section class="sec proj" id="projetos" data-k="3" data-name="Pellum" style="--pc:#d9a273">
-    <div class="card glass">
-      <div class="num rv">03 — PROJETOS · 01/04</div>
-      <h2 class="rv" style="--d:1">Pellum</h2>
-      <div class="meta rv" style="--d:2"><span><b>SaaS multi-tenant</b></span><span>gestão para clínicas de estética</span></div>
-      <p class="lede rv" style="--d:3">Agenda, pacientes, precificação por insumos, estoque por lote e financeiro — numa plataforma onde cada clínica só enxerga os próprios dados.</p>
-      <ul class="pts">
-        <li class="rv" style="--d:4">Isolamento por clínica direto no banco com Row Level Security e escritas por funções transacionais (RPCs).</li>
-        <li class="rv" style="--d:5">Concorrência otimista impede sobrescrever a alteração de outro usuário. Suíte de testes e auditoria de segurança documentada.</li>
-      </ul>
-      <div class="tags rv" style="--d:6"><span>JavaScript</span><span>PostgreSQL</span><span>Supabase</span><span>RLS</span><span>esbuild</span><span>Netlify</span></div>
-      <a class="link rv mag" style="--d:7" href="https://usepellum.netlify.app/conheca/" target="_blank" rel="noopener">usepellum.netlify.app ↗</a>
-    </div>
-  </section>
-
-  <section class="sec proj" data-k="4" data-name="Studio Dinha" style="--pc:#ff6f9f">
-    <div class="card glass">
-      <div class="num rv">03 — PROJETOS · 02/04</div>
-      <h2 class="rv" style="--d:1">Studio Dinha</h2>
-      <div class="meta rv" style="--d:2"><span><b>Em produção</b></span><span>usado por cliente real</span></div>
-      <p class="lede rv" style="--d:3">Agendamento online de um estúdio, com painel administrativo e sinal pago via Pix.</p>
-      <ul class="pts">
-        <li class="rv" style="--d:4">Cálculo de horários livres em tempo real a partir da agenda e da duração de cada serviço.</li>
-        <li class="rv" style="--d:5">Geração do Pix Copia e Cola do sinal implementada à mão: padrão EMV/BR Code com CRC16.</li>
-      </ul>
-      <div class="tags rv" style="--d:6"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>Supabase</span><span>GitHub Actions</span></div>
-      <a class="link rv mag" style="--d:7" href="https://studio-dinha-aquino.vercel.app" target="_blank" rel="noopener">studio-dinha-aquino.vercel.app ↗</a>
-    </div>
-  </section>
-
-  <section class="sec proj" data-k="5" data-name="Soma" style="--pc:#9cdb72">
-    <div class="card glass">
-      <div class="num rv">03 — PROJETOS · 03/04</div>
-      <h2 class="rv" style="--d:1">Soma</h2>
-      <div class="meta rv" style="--d:2"><span><b>Finanças pessoais com IA</b></span><span>no meu uso diário</span></div>
-      <p class="lede rv" style="--d:3">Controle financeiro mês a mês que lê fotos de notas e faturas e transforma em lançamentos.</p>
-      <ul class="pts">
-        <li class="rv" style="--d:4">219 sincronizações entre dispositivos em produção, com RLS e concorrência otimista.</li>
-        <li class="rv" style="--d:5">Gemini API multimodal com saída em JSON estruturado, rodando em Edge Functions. 25 testes automatizados.</li>
-      </ul>
-      <div class="tags rv" style="--d:6"><span>React</span><span>Vite</span><span>Tailwind</span><span>Supabase</span><span>Edge Functions</span><span>Gemini API</span></div>
-      <a class="link rv mag" style="--d:7" href="https://joaoaquino-dev.github.io/soma/" target="_blank" rel="noopener">joaoaquino-dev.github.io/soma ↗</a>
-    </div>
-  </section>
-
-  <section class="sec proj" data-k="6" data-name="Aquino Code" style="--pc:#8b93ff">
-    <div class="card glass">
-      <div class="num rv">03 — PROJETOS · 04/04</div>
-      <h2 class="rv" style="--d:1">Aquino Code</h2>
-      <div class="meta rv" style="--d:2"><span><b>App desktop local de IA</b></span><span>zero dependências externas</span></div>
-      <p class="lede rv" style="--d:3">Um servidor HTTP em Node.js puro que reúne Claude e Gemini pelos CLIs oficiais num só lugar.</p>
-      <ul class="pts">
-        <li class="rv" style="--d:4">Integração por stream-json e JSON-RPC, com aprovação de ações e diff visual antes de qualquer mudança.</li>
-        <li class="rv" style="--d:5">Automação de navegador via CDP e MCP, histórico em SQLite, testes com node:test e CI.</li>
-      </ul>
-      <div class="tags rv" style="--d:6"><span>Node.js</span><span>SQLite</span><span>JavaScript</span><span>CDP</span><span>MCP</span></div>
-      <a class="link rv mag" style="--d:7" href="https://github.com/joaoaquino-dev/aquinos-hub" target="_blank" rel="noopener">github.com/joaoaquino-dev/aquinos-hub ↗</a>
-    </div>
-  </section>
-
-  <!-- 04 · STACK -->
-  <section class="sec" id="stack" data-k="7" data-name="Stack">
-    <div class="card glass">
-      <div class="eyebrow rv">04 — Stack</div>
-      <h2 class="rv" style="--d:1">Back-end <em>no coração</em>, full stack nas mãos.</h2>
-      <div class="stackgrid">
-        <div class="sg rv" style="--d:2"><h4>Back-end</h4><p>Java 21, Spring Boot 3 (Web, Security, Data JPA, Validation), Maven, Node.js, Express, REST, OpenAPI, JWT, Flyway, Prisma</p></div>
-        <div class="sg rv" style="--d:3"><h4>Front-end</h4><p>React, TypeScript, JavaScript, HTML5, CSS3, Tailwind, Vite, mobile-first</p></div>
-        <div class="sg rv" style="--d:4"><h4>Dados</h4><p>PostgreSQL, SQL, Row Level Security, Supabase, SQLite, MongoDB, MariaDB</p></div>
-        <div class="sg rv" style="--d:5"><h4>Qualidade & DevOps</h4><p>JUnit 5, testes automatizados, Docker, Git, GitHub Actions, Netlify, Vercel</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 · CONTATO -->
-  <section class="sec contato" id="contato" data-k="8" data-name="Contato">
-    <div class="card">
-      <div class="eyebrow rv">05 — Próximo capítulo</div>
-      <h2><span class="line"><span>Vamos construir</span></span><span class="line" style="--d:1"><span><em>algo sólido?</em></span></span></h2>
-      <p class="lede rv" style="--d:3;margin-left:auto;margin-right:auto">Procuro minha primeira vaga como dev — estágio ou júnior. Back-end em Java é onde eu quero crescer.</p>
-      <a class="mail rv mag" style="--d:4" href="mailto:joaoaquino.dev@outlook.com" id="mail">joaoaquino.dev@outlook.com
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-      <div class="copied" id="copied">e-mail copiado ✓</div>
-      <div class="cta rv" style="--d:5">
-        <a class="btn primary mag" href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn mag" href="https://github.com/joaoaquino-dev" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn mag" href="assets/curriculo-joao-aquino.pdf" download>Currículo (PDF)</a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>
-  <span>© 2026 João Aquino</span>
-  <span>Mundo 3D, shaders e pós-processamento escritos à mão · Three.js + GLSL · zero templates</span>
-</footer>
-<div class="cur" id="cur"></div><div class="cur-dot" id="curDot"></div>
-
-<script src="three.min.js"></script>
-<script src="world.js"></script>
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sections = $$('main .sec');
-  const KMAX = sections.length - 1;
-  const params = new URLSearchParams(location.search);
-
-  // ---------- trilho ----------
-  const rail = $('#rail');
-  sections.forEach((s, i) => { const a = document.createElement('a'); a.href = '#'; a.dataset.go = i; a.innerHTML = `${s.dataset.name.toUpperCase()}<b></b>`; rail.appendChild(a); });
-  const railLinks = $$('a', rail), navLinks = $$('.nav a');
-
-  // ---------- scroll -> k (estação de câmera contínua) ----------
-  let anchors = [];
-  function measure() { const vh = innerHeight; anchors = sections.map((s) => s.offsetTop + s.offsetHeight / 2 - vh / 2); }
-  function scrollToK(y) {
-    if (y <= anchors[0]) return 0;
-    for (let i = 0; i < anchors.length - 1; i++) if (y < anchors[i + 1]) return i + (y - anchors[i]) / (anchors[i + 1] - anchors[i]);
-    return KMAX;
-  }
-  function go(i) { measure(); window.scrollTo({ top: Math.max(0, anchors[i]), behavior: reduce ? 'auto' : 'smooth' }); }
-  document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); go(+a.dataset.go); });
-
-  // ---------- revelações ----------
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.28 });
-  sections.forEach((s) => io.observe(s));
-  const countIO = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return; countIO.unobserve(e.target);
-    const el = e.target, to = +el.dataset.count, t0 = performance.now();
-    const tick = (t) => { const u = Math.min(1, (t - t0) / 1600), v = 1 - Math.pow(1 - u, 4); el.textContent = Math.round(to * v); if (u < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }), { threshold: 0.6 });
-  $$('[data-count]').forEach((el) => countIO.observe(el));
-
-  // ---------- cursor + botões magnéticos ----------
-  const cur = $('#cur'), dot = $('#curDot'); let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-  const mouse = { x: 0, y: 0 };
-  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; mouse.x = (e.clientX / innerWidth - 0.5) * 2; mouse.y = -(e.clientY / innerHeight - 0.5) * 2; dot.style.transform = `translate(${tx}px,${ty}px)`; });
-  $$('a,button').forEach((el) => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
-  $$('.mag').forEach((el) => {
-    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.22}px,${(e.clientY - r.top - r.height / 2) * 0.3}px)`; });
-    el.addEventListener('pointerleave', () => (el.style.transform = ''));
-  });
-  $('#mail').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText('joaoaquino.dev@outlook.com').then(() => { $('#copied').classList.add('on'); setTimeout(() => $('#copied').classList.remove('on'), 2200); }).catch(() => {}); });
-
-  // ---------- loader ----------
-  const ldPct = $('#ldPct'), ldBar = $('#ldBar'), ldLog = $('#ldLog');
-  let shown = 0, target = 0;
-  const logs = ['> carregando tipografia...', '> gerando cidade de dados (instanced)...', '> compilando shaders GLSL...', '> montando bloom em 5 níveis...', '> pronto. bem-vindo.'];
-  function setLoad(p, i) { target = p; if (logs[i]) ldLog.textContent = logs[i]; }
-  (function ldTick() { shown += (target - shown) * 0.12; ldPct.textContent = String(Math.round(shown)).padStart(3, '0'); ldBar.style.transform = `scaleX(${shown / 100})`; if (shown < 99.5) requestAnimationFrame(ldTick); else ldPct.textContent = '100'; })();
-
-  function finishLoad() {
-    setLoad(100, 4);
-    setTimeout(() => { $('#loader').classList.add('done'); document.body.classList.remove('loading'); sections[0].classList.add('in'); introT0 = performance.now(); }, 650);
-  }
-
-  // ---------- 3D ----------
-  let world = null, introT0 = 0, kSmooth = 0, prMul = 1;
-  const canvas = $('#gl'), hudEl = $('#hud');
-  let hudTags = [];
-  function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
-
-  async function boot() {
-    setLoad(15, 0);
-    await Promise.race([PortfolioWorld.loadFonts(), new Promise((r) => setTimeout(r, 3500))]);
-    await document.fonts.ready;
-    if (!hasGL() || !window.THREE) { document.body.classList.add('no-gl'); finishLoad(); return; }
-    setLoad(40, 1);
-    await new Promise((r) => setTimeout(r, 30));
-    try {
-      world = PortfolioWorld(canvas, { layout: innerWidth / innerHeight > 1.05 ? 'wide' : 'tall', tallLift: 0.38 });
-    } catch (e) { console.error(e); document.body.classList.add('no-gl'); finishLoad(); return; }
-    setLoad(70, 2);
-    resize();
-    hudTags = PortfolioWorld.LAYERS.map((L) => { const d = document.createElement('div'); d.className = 'tag3d'; d.style.setProperty('--c', L.c); d.textContent = L.t; hudEl.appendChild(d); return d; });
-    world.warmup();
-    setLoad(90, 3);
-    world.render(0, 0, { fade: 0, letterbox: 0.5 });
-    requestAnimationFrame(loop);
-    finishLoad();
-  }
-
-  function resize() {
-    measure();
-    if (!world) return;
-    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1.5 : 1.75) * prMul;
-    world.resize(innerWidth, innerHeight, dpr);
-  }
-  addEventListener('resize', resize);
-
-  // ---------- loop ----------
-  const t0 = performance.now(); let last = t0, frames = 0, acc = 0, lastI = -1;
-  const forcedK = params.has('k') ? parseFloat(params.get('k')) : null;
-  window.__setK = (k) => { kSmooth = k; window.__forcedK = k; };
-  function loop(now) {
-    requestAnimationFrame(loop);
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    // qualidade adaptativa
-    if (frames < 90) { frames++; acc += dt; if (frames === 90 && acc / 90 > 1 / 38 && prMul > 0.6) { prMul = acc / 90 > 1 / 24 ? 0.6 : 0.8; resize(); } }
-    const y = scrollY;
-    const kT = window.__forcedK != null ? window.__forcedK : (forcedK != null ? forcedK : scrollToK(y));
-    kSmooth += (kT - kSmooth) * (1 - Math.pow(0.0025, dt));
-    if (Math.abs(kT - kSmooth) < 1e-4) kSmooth = kT;
-    const it = introT0 ? Math.min(1, (now - introT0) / 2600) : 0;
-    const ease = 1 - Math.pow(1 - it, 3);
-    const time = (now - t0) / 1000;
-    world.render(time, kSmooth - (1 - ease) * 0.0, {
-      mouse: reduce ? { x: 0, y: 0 } : mouse,
-      fade: ease, letterbox: 0.5 * (1 - ease) + 0.0, flash: Math.max(0, 0.35 - it) * 0.0,
-    });
-    // HUD
-    const hs = world.hud(innerWidth, innerHeight);
-    hs.forEach((h, i) => { const el = hudTags[i]; el.style.opacity = h.front && h.y > 110 ? h.alpha : 0; el.style.transform = `translate(${h.x}px,${h.y}px) translate(-50%,-150%)`; });
-    // interface
-    const i = Math.round(kSmooth);
-    if (i !== lastI) {
-      lastI = i;
-      railLinks.forEach((a, j) => a.classList.toggle('on', j === i));
-      const navIdx = i <= 0 ? -1 : i === 1 ? 0 : i === 2 ? 1 : i <= 6 ? 2 : i === 7 ? 3 : 4;
-      navLinks.forEach((a, j) => a.classList.toggle('on', j === navIdx));
-      $('#cnt').textContent = `${String(i).padStart(2, '0')} / ${String(KMAX).padStart(2, '0')}`;
-      $('#cntName').textContent = sections[i].dataset.name.toUpperCase();
-    }
-    $('#cntBar').style.transform = `scaleX(${kSmooth / KMAX})`;
-    cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cur.style.transform = `translate(${cx}px,${cy}px)`;
-  }
-
-  measure();
-  boot();
-})();
-</script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
