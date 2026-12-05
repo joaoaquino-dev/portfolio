@@ -132,6 +132,7 @@ img {
   z-index: 0;
   display: block;
   cursor: grab;
+  touch-action: pan-y;
 }
 #stage.is-dragging { cursor: grabbing; }
 

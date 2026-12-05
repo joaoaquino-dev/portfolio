@@ -78,6 +78,10 @@
       document.documentElement.classList.add('no-gl');
       return;
     }
+    stage.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      document.documentElement.classList.add('no-gl');
+    });
     try {
       gallery = window.createGallery3D(stage, { reduceMotion });
       updateScrollState();
@@ -111,7 +115,7 @@
 
     if (stage) {
       stage.addEventListener('pointerdown', (e) => {
-        if (!gallery || e.button !== 0) return;
+        if (!gallery || e.pointerType !== 'mouse' || e.button !== 0) return;
         dragging = true;
         startX = e.clientX;
         startY = e.clientY;
