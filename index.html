@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>João Aquino — Desenvolvedor Full Stack (Java, Spring Boot, React)</title>
-  <meta name="description" content="Portfólio 3D interativo de João Aquino, desenvolvedor full stack com foco em back-end Java. Estagiário de TI no INSS e criador de Pellum, Studio Dinha Aquino, Soma e Aquino Code.">
+  <title>João Aquino — Desenvolvedor Full Stack (React, TypeScript, Node.js, PostgreSQL)</title>
+  <meta name="description" content="Portfólio 3D interativo de João Aquino, desenvolvedor full stack júnior. Estagiário de TI no INSS e criador de Pellum, Studio Dinha Aquino, Soma e Aquino Code.">
   <meta property="og:title" content="João Aquino — Desenvolvedor Full Stack">
   <meta property="og:description" content="Galeria 3D interativa com sistemas reais em produção: Pellum, Studio Dinha Aquino, Soma e Aquino Code.">
   <meta property="og:type" content="website">
@@ -57,10 +57,10 @@
         <p class="context-line">Brasília, DF — Estagiário de desenvolvimento no INSS</p>
         <h1>João Aquino</h1>
         <p class="hero-lead">
-          Desenvolvedor full stack com foco em back-end Java. Construo sistemas reais em produção, da modelagem no PostgreSQL ao deploy.
+          Desenvolvedor full stack. Construo sistemas reais, da modelagem no PostgreSQL ao deploy.
         </p>
         <p class="hero-bio">
-          Estudante de Engenharia de Software na Estácio. No INSS, integro uma equipe de três devs em um sistema de fiscalização de contratos públicos com Java 21, Spring Boot 3 e React. Role para caminhar pela galeria dos meus quatro produtos no ar.
+          Estudante de Engenharia de Software na Estácio. No INSS, integro uma equipe de três pessoas no back-end de um sistema de gestão de contratos em PHP/Laravel e PostgreSQL. Role para caminhar pela galeria dos meus quatro produtos no ar.
         </p>
 
         <div class="action-row">
@@ -309,14 +309,14 @@
               <span class="exp-period">nov/2026 — atual · Brasília, DF</span>
             </div>
             <p class="exp-lead">
-              Equipe de três desenvolvedores construindo um sistema de fiscalização de contratos administrativos (ordens de serviço, glosas, empenhos e pagamentos).
+              Equipe de três pessoas construindo um sistema de gestão de contratos.
             </p>
             <ul class="detail-list">
-              <li>Migração de protótipo em HTML para API REST em Spring Boot 3 e SPA em React + TypeScript, preservando regras de negócio.</li>
-              <li>Decisões arquiteturais registradas em ADRs: monólito modular, API versionada com OpenAPI, JWT em cookie <code>httpOnly</code>, RBAC e auditoria imutável no PostgreSQL 16.</li>
-              <li>Kanban com limite de WIP, revisão cruzada de PRs, Conventional Commits e CI no GitHub Actions.</li>
+              <li>Desenvolvimento back-end em PHP/Laravel e PostgreSQL: regras de negócio, ajustes no controle de acesso e no registro de auditoria, com exportação em CSV.</li>
+              <li>Controle de concorrência nas gravações (bloqueio otimista e repetição de transações em deadlock), validação no servidor e cabeçalhos de segurança.</li>
+              <li>Revisão de código por pull request, testes automatizados (PHPUnit) e checagem de estilo no CI (GitHub Actions).</li>
             </ul>
-            <p class="stack-line">Java 21, Spring Boot 3, PostgreSQL 16, Flyway, React, TypeScript, Docker, GitHub Actions</p>
+            <p class="stack-line">PHP, Laravel, PostgreSQL, PHPUnit, GitHub Actions</p>
           </article>
 
           <article class="exp-item">
@@ -345,18 +345,18 @@
         <div class="stack-header">
           <h2>Stack técnica</h2>
           <p class="summary">
-            Ferramentas que uso hoje no estágio e em produção. Foco principal em back-end Java e arquitetura de dados.
+            Ferramentas que uso no estágio e nos meus projetos.
           </p>
         </div>
 
         <div class="stack-grid">
           <div class="stack-group">
             <h3>Back-end</h3>
-            <p>Java 21, Spring Boot 3 (Web, Security, Data JPA, Validation), Maven, Node.js, Express, APIs REST, OpenAPI/Swagger, JWT, Flyway, Prisma.</p>
+            <p>Node.js, Express, PHP, Laravel, APIs REST, Prisma. Em estudo: Java e Spring Boot.</p>
           </div>
           <div class="stack-group">
             <h3>Banco de dados</h3>
-            <p>PostgreSQL, SQL, Row Level Security (RLS), funções transacionais (RPCs), Supabase, SQLite, MongoDB, MariaDB.</p>
+            <p>PostgreSQL, SQL, Row Level Security (RLS), funções transacionais (RPCs), Supabase, SQLite, MongoDB.</p>
           </div>
           <div class="stack-group">
             <h3>Front-end</h3>
@@ -364,7 +364,7 @@
           </div>
           <div class="stack-group">
             <h3>Qualidade e entrega</h3>
-            <p>JUnit 5, testes automatizados, Docker, Git, revisão de PRs, Conventional Commits, GitHub Actions (CI/CD), Netlify, Vercel.</p>
+            <p>Testes automatizados (Vitest, PHPUnit), Docker, Git, revisão de PRs, Conventional Commits, GitHub Actions (CI/CD), Netlify, Vercel.</p>
           </div>
         </div>
 
@@ -405,7 +405,7 @@
       <div class="editorial editorial-contact">
         <h2>Vamos conversar</h2>
         <p class="contact-lead">
-          Procuro minha primeira vaga como desenvolvedor júnior ou estagiário de desenvolvimento — back-end Java ou full stack.
+          Procuro minha primeira vaga como desenvolvedor júnior ou estagiário de desenvolvimento, em back-end ou full stack.
         </p>
 
         <div class="contact-email-row">
@@ -444,7 +444,7 @@
   </dialog>
 
   <script src="three.min.js" defer></script>
-  <script src="js/gallery3d.js?v=4" defer></script>
+  <script src="js/gallery3d.js?v=5" defer></script>
   <script src="js/main.js?v=4" defer></script>
 </body>
 </html>

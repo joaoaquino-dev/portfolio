@@ -826,15 +826,15 @@
 
     hubGroup.add(hubMain, satClaude, satAgy, hubArchLayer);
 
-    /* ---------- 11. ESTAÇÃO 5 (z = -140): EXPERIÊNCIA INSS (Pilha Java / Spring Boot) ---------- */
+    /* ---------- 11. ESTAÇÃO 5 (z = -140): EXPERIÊNCIA INSS (Pilha Laravel / PostgreSQL) ---------- */
     const expGroup = new THREE.Group();
     expGroup.position.set(2.45, 0.25, -140);
     scene.add(expGroup);
 
     const expLabels = [
-      ['INTERFACE', 'React + TypeScript', 'SPA · Fiscalização de Contratos', '#6ea8ff'],
-      ['BACK-END', 'Spring Boot 3 · Java 21', 'Monólito Modular · OpenAPI · RBAC', '#4280ff'],
-      ['DADOS', 'PostgreSQL 16 + Flyway', 'Auditoria Imutável · Empenhos', '#2963e8'],
+      ['INTERFACE', 'Laravel Blade', 'Gestão de Contratos', '#6ea8ff'],
+      ['BACK-END', 'PHP · Laravel', 'Regras de Negócio · Controle de Acesso', '#4280ff'],
+      ['DADOS', 'PostgreSQL', 'Registro de Auditoria · Concorrência', '#2963e8'],
     ];
     const expSlabs = expLabels.map(([tag, t, s, c], idx) => {
       const m = createArchLayerMesh(3.6, 1.24, tag, t, s, c, true);
