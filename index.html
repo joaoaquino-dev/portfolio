@@ -2,449 +2,170 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>João Aquino — Desenvolvedor Full Stack (React, TypeScript, Node.js, PostgreSQL)</title>
-  <meta name="description" content="Portfólio 3D interativo de João Aquino, desenvolvedor full stack júnior. Estagiário de TI no INSS e criador de Pellum, Studio Dinha Aquino, Soma e Aquino Code.">
-  <meta property="og:title" content="João Aquino — Desenvolvedor Full Stack">
-  <meta property="og:description" content="Galeria 3D interativa com sistemas reais em produção: Pellum, Studio Dinha Aquino, Soma e Aquino Code.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#090b0f">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f62f0'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3EJA%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Portfólio de João Victor Aquino, desenvolvedor full stack júnior. Projetos web, experiência no INSS e contato.">
+  <title>João Victor Aquino | Desenvolvedor Full Stack Júnior</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <canvas id="stage" aria-hidden="true"></canvas>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#inicio" data-jump="0" aria-label="João Aquino — Início">
-        <span class="brand-mark" aria-hidden="true">JA</span>
-        <span class="brand-name">João Aquino</span>
-      </a>
-
+  <header class="site-header" id="topo">
+    <div class="container site-bar">
+      <a class="wordmark" href="#topo">João Aquino</a>
       <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#projeto-pellum" data-jump="1">Projetos</a>
-        <a href="#experiencia" data-jump="5">Experiência</a>
-        <a href="#stack" data-jump="6">Stack</a>
-        <a href="#contato" data-jump="7">Contato</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#contato">Contato</a>
       </nav>
-
-      <div class="header-actions">
-        <button type="button" class="mode-toggle" id="modeToggle" aria-pressed="false" title="Alternar entre galeria 3D e modo leitura">
-          Modo leitura
-        </button>
-        <a class="header-cv" href="assets/curriculo-joao-aquino.pdf" download>Currículo</a>
-      </div>
+      <button class="theme-toggle" type="button" aria-label="Tema escuro" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span>Tema escuro</span>
+      </button>
     </div>
   </header>
 
-  <div class="hud-bottom" aria-hidden="true">
-    <span class="hud-room" id="hudRoom">Galeria / Início</span>
-    <span class="hud-hint">Arraste o espaço para girar a câmera</span>
-  </div>
-  <div class="progress-rail" aria-hidden="true"><i id="progressBar"></i></div>
-
-  <main id="conteudo">
-    <!-- 0. Abertura -->
-    <section class="scene scene-hero align-left" id="inicio" data-station="0" data-room="Início">
-      <div class="editorial">
-        <p class="context-line">Brasília, DF — Estagiário de desenvolvimento no INSS</p>
-        <h1>João Aquino</h1>
-        <p class="hero-lead">
-          Desenvolvedor full stack. Construo sistemas reais, da modelagem no PostgreSQL ao deploy.
-        </p>
-        <p class="hero-bio">
-          Estudante de Engenharia de Software na Estácio. No INSS, integro uma equipe de três pessoas no back-end de um sistema de gestão de contratos em PHP/Laravel e PostgreSQL. Role para caminhar pela galeria dos meus quatro produtos no ar.
-        </p>
-
-        <div class="action-row">
-          <a class="btn btn-primary" href="#projeto-pellum" data-jump="1">Explorar projetos</a>
-          <a class="btn btn-secondary" href="assets/curriculo-joao-aquino.pdf" download>Baixar currículo (PDF)</a>
-          <a class="btn btn-ghost" href="https://github.com/joaoaquino-dev" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev" target="_blank" rel="noopener">LinkedIn</a>
+  <main id="conteudo" class="container" tabindex="-1">
+    <section class="hero" aria-labelledby="nome">
+      <div>
+        <p class="hero-role">Desenvolvedor Full Stack Júnior</p>
+        <h1 id="nome">João Victor Aquino</h1>
+      </div>
+      <div class="hero-summary">
+        <p>Construo aplicações web da interface ao banco de dados, com testes e CI.</p>
+        <div class="hero-actions">
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#projetos">Ver projetos</a>
+            <a class="button" href="assets/curriculo-joao-aquino.pdf" download>Baixar currículo</a>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/joaoaquino-dev">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 1. Pellum -->
-    <section class="scene align-left" id="projeto-pellum" data-station="1" data-room="Pellum" data-project="pellum" data-repo="joaoaquino-dev/pellum">
-      <div class="editorial">
-        <div class="meta-row">
-          <span>SaaS multi-tenant</span>
-          <span class="repo-live" data-live>111 commits</span>
-        </div>
-        <h2>Pellum</h2>
-        <p class="summary">
-          Gestão para clínicas de estética: agenda, prontuário de pacientes, precificação pelo custo real de insumos, estoque por lote e financeiro em uma plataforma multi-clínica.
-        </p>
-
-        <div class="view-tabs" role="tablist" aria-label="Visão do Pellum">
-          <button type="button" class="tab-btn" role="tab" id="tab-pellum-prod" aria-selected="true" aria-controls="panel-pellum-prod" data-explode="0">Produto</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-pellum-arch" aria-selected="false" aria-controls="panel-pellum-arch" data-explode="1">Explodir arquitetura 3D</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-pellum-prod" aria-labelledby="tab-pellum-prod">
-          <ul class="detail-list">
-            <li>Isolamento completo por clínica no banco de dados: cada profissional vê apenas seus próprios dados.</li>
-            <li>Precificação calculada a partir do custo real de cada insumo usado, com alerta de validade por lote.</li>
-            <li>Construído para uso rápido no celular entre um atendimento e outro.</li>
-          </ul>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-pellum-arch" aria-labelledby="tab-pellum-arch" hidden>
-          <dl class="arch-specs">
-            <div>
-              <dt>PostgreSQL · Row Level Security</dt>
-              <dd>Toda leitura e escrita passa por políticas RLS amarradas à clínica autenticada.</dd>
+    <section class="section" id="projetos" aria-labelledby="projetos-titulo">
+      <h2 id="projetos-titulo">Projetos</h2>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-media">
+            <img src="assets/pellum-showcase.png" width="1280" height="800" decoding="async" alt="Página do Pellum com uma prévia da agenda e do painel financeiro da clínica">
+          </div>
+          <div class="project-body">
+            <div class="project-heading">
+              <h3>Pellum</h3>
+              <span class="project-status">Em testes</span>
             </div>
-            <div>
-              <dt>RPCs transacionais</dt>
-              <dd>Escritas críticas concentradas em funções SQL com concorrência otimista para impedir sobrescrita simultânea.</dd>
-            </div>
-            <div>
-              <dt>Entrega</dt>
-              <dd>Bundle em <code>esbuild</code>, suíte de testes automatizados, auditoria de segurança documentada e deploy na Netlify.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <p class="stack-line">JavaScript, PostgreSQL, Supabase (Auth, RLS, RPCs), esbuild, Netlify</p>
-
-        <div class="link-row">
-          <a class="link-accent" href="https://usepellum.netlify.app/conheca/" target="_blank" rel="noopener">Abrir página do Pellum</a>
-          <a class="link-subtle" href="https://github.com/joaoaquino-dev/pellum" target="_blank" rel="noopener">Código no GitHub</a>
-          <button type="button" class="link-subtle link-btn" data-lightbox="assets/pellum-showcase.png" data-caption="Pellum — página de apresentação e visão geral financeira da clínica">Ampliar tela</button>
-        </div>
-
-        <figure class="reading-media">
-          <img src="assets/pellum-showcase.png" width="1280" height="800" decoding="async" alt="Tela inicial do Pellum mostrando visão geral financeira e agenda para clínicas de estética">
-        </figure>
-      </div>
-    </section>
-
-    <!-- 2. Studio Dinha Aquino -->
-    <section class="scene align-right" id="projeto-studio" data-station="2" data-room="Studio Dinha Aquino" data-project="studio" data-repo="joaoaquino-dev/studio-dinha-aquino">
-      <div class="editorial">
-        <div class="meta-row">
-          <span>Cliente real em produção</span>
-          <span class="repo-live" data-live>22 commits</span>
-        </div>
-        <h2>Studio Dinha Aquino</h2>
-        <p class="summary">
-          Agendamento online mobile-first e painel administrativo feitos para um estúdio real. A cliente escolhe os serviços, vê horários livres em tempo real e paga o sinal via Pix.
-        </p>
-
-        <div class="view-tabs" role="tablist" aria-label="Visão do Studio Dinha Aquino">
-          <button type="button" class="tab-btn" role="tab" id="tab-studio-prod" aria-selected="true" aria-controls="panel-studio-prod" data-explode="0">Produto</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-studio-arch" aria-selected="false" aria-controls="panel-studio-arch" data-explode="1">Explodir arquitetura 3D</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-studio-prod" aria-labelledby="tab-studio-prod">
-          <ul class="detail-list">
-            <li>Cálculo de horários livres em tempo real somando a duração de cada serviço sem conflito de agenda.</li>
-            <li>Geração do Pix Copia e Cola do sinal na hora da reserva, sem depender de intermediador pago.</li>
-            <li>Painel administrativo com confirmação de reservas e lembretes em um clique no WhatsApp.</li>
-          </ul>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-studio-arch" aria-labelledby="tab-studio-arch" hidden>
-          <dl class="arch-specs">
-            <div>
-              <dt>Pix EMV / BR Code</dt>
-              <dd>Gerador escrito à mão em TypeScript seguindo o padrão do Banco Central, com cálculo <code>CRC16-CCITT</code>.</dd>
-            </div>
-            <div>
-              <dt>RPC SECURITY DEFINER</dt>
-              <dd>Reserva validada no banco no fuso de Brasília; visitantes anônimos não leem nenhuma linha de agendamentos.</dd>
-            </div>
-            <div>
-              <dt>Pipeline</dt>
-              <dd>React 19, TypeScript estrito, Tailwind CSS, Supabase e CI no GitHub Actions.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <p class="stack-line">React 19, TypeScript, Vite, Tailwind CSS, Supabase, GitHub Actions</p>
-
-        <div class="link-row">
-          <a class="link-accent" href="https://studio-dinha-aquino.vercel.app" target="_blank" rel="noopener">Abrir agendamento</a>
-          <a class="link-subtle" href="https://github.com/joaoaquino-dev/studio-dinha-aquino" target="_blank" rel="noopener">Código no GitHub</a>
-          <button type="button" class="link-subtle link-btn" data-lightbox="assets/studio-servicos.jpg" data-caption="Studio Dinha Aquino — carta de serviços com duração, preço e sinal via Pix">Ampliar tela</button>
-        </div>
-
-        <div class="reading-media reading-phones">
-          <img src="assets/studio-inicio.jpg" width="780" height="1688" decoding="async" alt="Tela inicial mobile do Studio Dinha Aquino">
-          <img src="assets/studio-servicos.jpg" width="780" height="1688" decoding="async" alt="Carta de serviços do Studio Dinha Aquino">
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Soma -->
-    <section class="scene align-left" id="projeto-soma" data-station="3" data-room="Soma" data-project="soma" data-repo="joaoaquino-dev/soma">
-      <div class="editorial">
-        <div class="meta-row">
-          <span>Uso diário · 219 sincronizações</span>
-          <span class="repo-live" data-live>60 commits</span>
-        </div>
-        <h2>Soma</h2>
-        <p class="summary">
-          Planejamento financeiro mensal que separa contas fixas de faturas de cartão, projeta parcelas por seis meses e usa IA multimodal para ler fotos de comprovantes e faturas.
-        </p>
-
-        <div class="view-tabs" role="tablist" aria-label="Visão do Soma">
-          <button type="button" class="tab-btn" role="tab" id="tab-soma-prod" aria-selected="true" aria-controls="panel-soma-prod" data-explode="0">Produto</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-soma-arch" aria-selected="false" aria-controls="panel-soma-arch" data-explode="1">Explodir arquitetura 3D</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-soma-prod" aria-labelledby="tab-soma-prod">
-          <ul class="detail-list">
-            <li>Lançamento por texto, print ou foto: o app reconhece o cartão e soma o valor direto na fatura correspondente.</li>
-            <li>Preparação automática do mês seguinte, avançando parcelas e preservando despesas fixas.</li>
-            <li>219 sincronizações reais entre celular e desktop em produção.</li>
-          </ul>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-soma-arch" aria-labelledby="tab-soma-arch" hidden>
-          <dl class="arch-specs">
-            <div>
-              <dt>Gemini API via Edge Functions</dt>
-              <dd>Chamadas isoladas no servidor com schema JSON estruturado validado antes de preencher a interface.</dd>
-            </div>
-            <div>
-              <dt>Concorrência otimista</dt>
-              <dd>RLS por usuário + detecção de conflito entre dispositivos para nada se perder em edições paralelas.</dd>
-            </div>
-            <div>
-              <dt>Cobertura</dt>
-              <dd>25 testes automatizados cobrindo cálculo de fatura, parcelamento e projeção mensal.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <p class="stack-line">React, Vite, Tailwind CSS, Supabase (PostgreSQL, RLS, Edge Functions), Gemini API</p>
-
-        <div class="link-row">
-          <a class="link-accent" href="https://joaoaquino-dev.github.io/soma/" target="_blank" rel="noopener">Abrir Soma</a>
-          <a class="link-subtle" href="https://github.com/joaoaquino-dev/soma" target="_blank" rel="noopener">Código no GitHub</a>
-          <button type="button" class="link-subtle link-btn" data-lightbox="assets/soma-ia.png" data-caption="Soma — modal de lançamento rápido com leitura por IA somando compra no cartão">Ampliar tela</button>
-        </div>
-
-        <figure class="reading-media">
-          <img src="assets/soma-ia.png" width="1024" height="852" decoding="async" alt="Tela de lançamento com IA do Soma">
-        </figure>
-      </div>
-    </section>
-
-    <!-- 4. Aquino Code -->
-    <section class="scene align-right" id="projeto-aquino-code" data-station="4" data-room="Aquino Code" data-project="hub" data-repo="joaoaquino-dev/aquinos-hub">
-      <div class="editorial">
-        <div class="meta-row">
-          <span>Node.js 22 puro · zero dependências npm</span>
-          <span class="repo-live" data-live>118 commits</span>
-        </div>
-        <h2>Aquino Code</h2>
-        <p class="summary">
-          App desktop local que reúne Claude e Gemini pelos CLIs oficiais no mesmo espaço, sem chaves de API. Escrito em Node.js puro com SQLite nativo, diff visual e aprovação explícita de ações.
-        </p>
-
-        <div class="proto-bar" role="group" aria-label="Alternar CLI na tela 3D do Aquino Code">
-          <span class="proto-label">Alterar tela 3D ao vivo:</span>
-          <button type="button" class="proto-btn is-active" data-proto="claude" aria-pressed="true">claude · stream-json</button>
-          <button type="button" class="proto-btn" data-proto="agy" aria-pressed="false">agy · JSON-RPC</button>
-        </div>
-
-        <div class="view-tabs" role="tablist" aria-label="Visão do Aquino Code">
-          <button type="button" class="tab-btn" role="tab" id="tab-hub-prod" aria-selected="true" aria-controls="panel-hub-prod" data-explode="0">Produto</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-hub-arch" aria-selected="false" aria-controls="panel-hub-arch" data-explode="1">Explodir arquitetura 3D</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-hub-prod" aria-labelledby="tab-hub-prod">
-          <ul class="detail-list">
-            <li>Toda edição de arquivo ou comando passa por um cartão de aprovação com diff visual antes de alterar o projeto.</li>
-            <li>Histórico local em SQLite com suporte a editar e rebobinar a conversa em qualquer ponto.</li>
-            <li>Automação de navegador ao vivo via Chrome DevTools Protocol (CDP) exposta como servidor MCP próprio.</li>
-          </ul>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-hub-arch" aria-labelledby="tab-hub-arch" hidden>
-          <dl class="arch-specs">
-            <div>
-              <dt>Protocolos via stdin (sem shell)</dt>
-              <dd>Spawn direto sem shell: <code>stream-json</code> no Claude CLI e <code>JSON-RPC/ACP</code> no Gemini CLI.</dd>
-            </div>
-            <div>
-              <dt>Segurança local</dt>
-              <dd>Servidor <code>node:http</code> restrito a <code>127.0.0.1</code>, persistência em <code>node:sqlite</code> e validação de caminhos em <code>src/fs.js</code>.</dd>
-            </div>
-            <div>
-              <dt>Testes</dt>
-              <dd>Suíte modular com <code>node:test</code> (um arquivo por módulo) validada no GitHub Actions.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <p class="stack-line">Node.js 22 (node:http, node:sqlite, node:test), JavaScript, CDP, MCP</p>
-
-        <div class="link-row">
-          <a class="link-accent" href="https://github.com/joaoaquino-dev/aquinos-hub" target="_blank" rel="noopener">Ver repositório no GitHub</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Experiência -->
-    <section class="scene align-left" id="experiencia" data-station="5" data-room="Experiência">
-      <div class="editorial editorial-wide">
-        <h2>Experiência e formação</h2>
-
-        <div class="exp-list">
-          <article class="exp-item">
-            <div class="exp-head">
-              <h3>INSS — Estagiário de TI (Desenvolvimento de Software)</h3>
-              <span class="exp-period">nov/2026 — atual · Brasília, DF</span>
-            </div>
-            <p class="exp-lead">
-              Equipe de três pessoas construindo um sistema de gestão de contratos.
-            </p>
-            <ul class="detail-list">
-              <li>Desenvolvimento back-end em PHP/Laravel e PostgreSQL: regras de negócio, ajustes no controle de acesso e no registro de auditoria, com exportação em CSV.</li>
-              <li>Controle de concorrência nas gravações (bloqueio otimista e repetição de transações em deadlock), validação no servidor e cabeçalhos de segurança.</li>
-              <li>Revisão de código por pull request, testes automatizados (PHPUnit) e checagem de estilo no CI (GitHub Actions).</li>
+            <p>Clínicas de estética precisam acompanhar agenda, custos e estoque no mesmo lugar.</p>
+            <p>Construí um SaaS com agenda, precificação por insumo, estoque por lote e financeiro. Isolei os dados de cada clínica com Row Level Security no PostgreSQL.</p>
+            <ul class="tags" aria-label="Tecnologias do Pellum" role="list">
+              <li>JavaScript</li><li>Supabase</li><li>PostgreSQL</li><li>Netlify</li>
             </ul>
-            <p class="stack-line">PHP, Laravel, PostgreSQL, PHPUnit, GitHub Actions</p>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-head">
-              <h3>Global Segurança — Vigilante (escala 12×36 noturna)</h3>
-              <span class="exp-period">atual · Brasília, DF</span>
+            <div class="project-links">
+              <a href="https://usepellum.netlify.app/conheca/">Conhecer o Pellum <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/joaoaquino-dev/pellum" aria-label="Código do Pellum no GitHub">Código <span aria-hidden="true">↗</span></a>
             </div>
-            <p class="exp-lead">
-              Conciliada com o estágio no INSS e a faculdade: disciplina de horário, constância de entrega e registro rigoroso de ocorrências.
-            </p>
-          </article>
+          </div>
+        </article>
 
-          <article class="exp-item">
-            <div class="exp-head">
-              <h3>Estácio — Bacharelado em Engenharia de Software (EAD)</h3>
-              <span class="exp-period">2º semestre concluído · previsão 2029</span>
+        <article class="project">
+          <div class="project-media project-media-studio">
+            <img src="assets/studio-inicio.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Página móvel do Studio Dinha Aquino com informações de reserva e botão para agendar">
+            <img src="assets/studio-servicos.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Catálogo de procedimentos para selecionar antes de marcar um horário">
+          </div>
+          <div class="project-body">
+            <h3>Studio Dinha Aquino</h3>
+            <p>Um estúdio de estética precisava receber reservas online e confirmar a disponibilidade dos horários.</p>
+            <p>Implementei o agendamento com sinal por Pix e validação de horários no servidor.</p>
+            <ul class="tags" aria-label="Tecnologias do Studio Dinha Aquino" role="list">
+              <li>React</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Vitest</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://studio-dinha-aquino.vercel.app" aria-label="Visitar o site do Studio Dinha Aquino">Visitar site <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/joaoaquino-dev/studio-dinha-aquino" aria-label="Código do Studio Dinha Aquino no GitHub">Código <span aria-hidden="true">↗</span></a>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-media">
+            <img src="assets/aquino-code.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Aquino Code com uma conversa de desenvolvimento, trecho de código e opções de próximos passos">
+          </div>
+          <div class="project-body">
+            <h3>Aquino Code</h3>
+            <p>Queria usar assistentes de programação no mesmo ambiente e revisar as mudanças que eles propõem.</p>
+            <p>Criei um app local que reúne Claude Code, Antigravity e Codex, com servidor MCP próprio, diff visual e mais de 160 testes.</p>
+            <ul class="tags" aria-label="Tecnologias do Aquino Code" role="list">
+              <li>Node.js</li><li>MCP</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/joaoaquino-dev/aquinos-hub" aria-label="Código do Aquino Code no GitHub">Código <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-media">
+            <img src="assets/soma-resumo.png" width="1024" height="551" loading="lazy" decoding="async" alt="Painel mensal do Soma com rendas, despesas, saldo previsto e previsão de parcelas">
+          </div>
+          <div class="project-body">
+            <h3>Soma</h3>
+            <p>Planejar o mês exige registrar despesas e acompanhar o saldo em mais de um dispositivo.</p>
+            <p>Construí um planejador financeiro com lançamento por texto ou foto usando a API do Gemini e sincronização entre dispositivos.</p>
+            <ul class="tags" aria-label="Tecnologias do Soma" role="list">
+              <li>React</li><li>Supabase</li><li>API do Gemini</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://joaoaquino-dev.github.io/soma/" aria-label="Abrir o Soma">Abrir o Soma <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/joaoaquino-dev/soma" aria-label="Código do Soma no GitHub">Código <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- 6. Stack e Outros Repositórios -->
-    <section class="scene align-center" id="stack" data-station="6" data-room="Stack">
-      <div class="editorial editorial-full">
-        <div class="stack-header">
-          <h2>Stack técnica</h2>
-          <p class="summary">
-            Ferramentas que uso no estágio e nos meus projetos.
-          </p>
-        </div>
-
-        <div class="stack-grid">
-          <div class="stack-group">
-            <h3>Back-end</h3>
-            <p>Node.js, Express, PHP, Laravel, APIs REST, Prisma. Em estudo: Java e Spring Boot.</p>
-          </div>
-          <div class="stack-group">
-            <h3>Banco de dados</h3>
-            <p>PostgreSQL, SQL, Row Level Security (RLS), funções transacionais (RPCs), Supabase, SQLite, MongoDB.</p>
-          </div>
-          <div class="stack-group">
-            <h3>Front-end</h3>
-            <p>React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite, interfaces responsivas mobile-first e acessibilidade.</p>
-          </div>
-          <div class="stack-group">
-            <h3>Qualidade e entrega</h3>
-            <p>Testes automatizados (Vitest, PHPUnit), Docker, Git, revisão de PRs, Conventional Commits, GitHub Actions (CI/CD), Netlify, Vercel.</p>
-          </div>
-        </div>
-
-        <div class="other-work">
-          <div class="other-head">
-            <h3>Outros repositórios públicos</h3>
-            <a href="https://github.com/joaoaquino-dev?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub</a>
-          </div>
-          <ul class="repo-table">
-            <li>
-              <a href="https://github.com/joaoaquino-dev/guarita-log" target="_blank" rel="noopener">
-                <span class="repo-name">Guarita Log</span>
-                <span class="repo-desc">Passagem de turno digital para vigilantes: checklist de equipamentos, ocorrências e histórico.</span>
-                <span class="repo-tech">React · TypeScript</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/joaoaquino-dev/node-express-prisma-crud" target="_blank" rel="noopener">
-                <span class="repo-name">API de Cadastro de Usuários</span>
-                <span class="repo-desc">API REST com CRUD completo, validação de entrada e persistência em MongoDB.</span>
-                <span class="repo-tech">Node.js · Express · Prisma · MongoDB</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/joaoaquino-dev/react-vite-crud" target="_blank" rel="noopener">
-                <span class="repo-name">React Vite CRUD</span>
-                <span class="repo-desc">Interface de cadastro de usuários consumindo a API REST própria em Node e Prisma.</span>
-                <span class="repo-tech">React · Vite</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+    <section class="section detail" id="experiencia" aria-labelledby="experiencia-titulo">
+      <h2 id="experiencia-titulo">Experiência</h2>
+      <div>
+        <h3>Estagiário de TI no INSS</h3>
+        <p class="period"><time datetime="2026-11">Novembro de 2026</time> até hoje</p>
+        <p>Atuo no back-end de um sistema de gestão de contratos em PHP, Laravel e PostgreSQL. Trabalho no controle de acesso, na auditoria e no controle de concorrência, com testes em PHPUnit.</p>
+        <p>Reviso código por pull request e coordeno o fluxo de trabalho de uma equipe de três pessoas.</p>
       </div>
     </section>
 
-    <!-- 7. Contato -->
-    <section class="scene scene-contact align-center" id="contato" data-station="7" data-room="Contato">
-      <div class="editorial editorial-contact">
-        <h2>Vamos conversar</h2>
-        <p class="contact-lead">
-          Procuro minha primeira vaga como desenvolvedor júnior ou estagiário de desenvolvimento, em back-end ou full stack.
-        </p>
+    <section class="section detail" id="tecnologias" aria-labelledby="tecnologias-titulo">
+      <h2 id="tecnologias-titulo">Tecnologias</h2>
+      <div>
+        <ul class="tags stack" aria-label="Tecnologias que uso" role="list">
+          <li>React</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>PHP</li><li>Laravel</li><li>APIs REST</li><li>PostgreSQL</li><li>Supabase</li><li>SQLite</li><li>MongoDB</li><li>Git</li><li>GitHub Actions</li><li>Docker</li>
+        </ul>
+        <p class="study"><strong>Em estudo</strong> Java, Spring Boot e Next.js.</p>
+      </div>
+    </section>
 
-        <div class="contact-email-row">
-          <a class="contact-email" href="mailto:joaoaquino.dev@outlook.com">joaoaquino.dev@outlook.com</a>
-          <button type="button" class="btn btn-secondary" id="copyEmail" data-email="joaoaquino.dev@outlook.com">Copiar e-mail</button>
-        </div>
-        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-
-        <div class="action-row action-center">
-          <a class="btn btn-primary" href="assets/curriculo-joao-aquino.pdf" download>Baixar currículo (PDF)</a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-secondary" href="https://github.com/joaoaquino-dev" target="_blank" rel="noopener">GitHub</a>
-        </div>
+    <section class="section detail" id="formacao" aria-labelledby="formacao-titulo">
+      <h2 id="formacao-titulo">Formação</h2>
+      <div>
+        <h3>Engenharia de Software (EAD)</h3>
+        <p class="period">Estácio, 2026 a 2029 (previsão)</p>
+        <p><strong>Inglês</strong> Leitura e escrita técnica.</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>João Aquino — Brasília, DF</span>
-      <span>Galeria 3D em Three.js e GLSL · HTML, CSS e JavaScript puros</span>
-      <a href="https://github.com/joaoaquino-dev/portfolio" target="_blank" rel="noopener">Código no GitHub</a>
-    </div>
+  <footer class="container section detail" id="contato" aria-labelledby="contato-titulo">
+    <h2 id="contato-titulo">Contato</h2>
+    <address>
+      <a class="email" href="mailto:joaoaquino.dev@outlook.com">joaoaquino.dev@outlook.com</a>
+      <div class="social-links">
+        <a href="https://github.com/joaoaquino-dev">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/jo%C3%A3o-aquino-dev">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </address>
   </footer>
-
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
-    <div class="lightbox-frame">
-      <div class="lightbox-bar">
-        <p id="lightboxCaption"></p>
-        <button type="button" class="lightbox-close" id="lightboxClose" autofocus>Fechar</button>
-      </div>
-      <div class="lightbox-stage">
-        <img id="lightboxImg" alt="">
-      </div>
-    </div>
-  </dialog>
-
-  <script src="three.min.js" defer></script>
-  <script src="js/gallery3d.js?v=5" defer></script>
-  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>
